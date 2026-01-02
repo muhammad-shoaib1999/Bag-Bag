@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BagBag — Backpack Collection</title>
+
+  <!-- reuse global site styles for visual consistency -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- page-specific styles (bp- prefix) -->
+  <link rel="stylesheet" href="backpacks.css" />
+  <!-- reuse modal.css (do not duplicate modal implementation) -->
+  <link rel="stylesheet" href="modal.css" />
+  <!-- ADDED: visual polish and layout improvements (mobile-first) -->
+  <link rel="stylesheet" href="ui-enhancements.css" />
+</head>
+<body>
+	<header class="site-header" role="banner">
+		<nav class="navbar" role="navigation" aria-label="Main Navigation" id="main-nav">
+			<div class="nav-inner">
+				<a href="#" class="brand" aria-label="BagBag home">BagBag</a>
+
+				<button class="hamburger" id="mobile-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="hamburger-box">
+						<span class="hamburger-inner"></span>
+					</span>
+				</button>
+
+				<ul class="nav-links" id="primary-menu">
+					<li><a href="index.html" class="nav-link">Home</a></li>
+					<li><a href="men.html" class="nav-link">Men</a></li>
+					<li><a href="women.html" class="nav-link">Women</a></li>
+					<li class="has-dropdown">
+						<button class="drop-toggle" id="categories-toggle" aria-haspopup="true" aria-controls="categories-menu" aria-expanded="false">Categories</button>
+						<ul class="dropdown-menu" id="categories-menu" role="menu" aria-label="Categories">
+							<li role="none"><a role="menuitem" href="bags.html" class="dropdown-link">Bags</a></li>
+							<li role="none"><a role="menuitem" href="sling-bags.html" class="dropdown-link">Sling Bags</a></li>
+							<li role="none"><a role="menuitem" href="backpacks.html" class="dropdown-link">Backpacks</a></li>
+						</ul>
+					</li>
+					<!-- <li><a href="#" class="nav-link">Brands</a></li> -->
+					<li><a href="gallery.html" class="nav-link">Gallery</a></li>
+					<li><a href="contact.html" class="nav-link">Contact Us</a></li>
+
+					<!-- Added: Cart icon and Auth control in navigation.
+					     WHY: provide global access to cart and login/logout. Kept as additional <li> entries to avoid refactoring nav layout. -->
+					<li class="nav-controls">
+						<a href="cart.html" class="nav-link nav-cart" aria-label="View cart">
+							<span class="nav-cart__icon" aria-hidden="true">🛒</span>
+							<!-- badge updated by add-to-cart.js -->
+							<span id="nav-cart-badge" class="nav-cart__badge" aria-hidden="true" style="display:none">0</span>
+						</a>
+					</li>
+					<li class="nav-controls">
+						<!-- This button text is updated dynamically by add-to-cart.js (Sign In / Logout) -->
+						<button id="nav-auth" class="nav-link nav-btn" type="button" >Sign In</button>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+  <main class="bp-page" id="bp-page">
+    <!-- HERO: placed below navigation. Mobile-first image + readable text overlay. -->
+    <section class="bp-hero" aria-label="Backpack Collection hero">
+      <div class="bp-hero__media" aria-hidden="true">
+        <picture>
+          <source media="(min-width:1024px)" srcset="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg">
+          <source media="(min-width:640px)" srcset="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg">
+          <img src="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg" alt="Assorted backpacks showing laptop and travel styles on neutral background" />
+        </picture>
+      </div>
+      <div class="bp-hero__content">
+        <h1 class="bp-hero__title">Backpack Collection</h1>
+        <p class="bp-hero__subtitle">Durable, comfortable and smart storage — backpacks built for office, travel, school and outdoor use.</p>
+        <a class="btn btn--primary" href="#bp-controls">Shop Backpacks</a>
+      </div>
+    </section>
+
+    <!-- FILTER & SORT CONTROLS -->
+    <section id="bp-controls" class="bp-controls" aria-label="Filter and sort backpacks">
+      <div class="bp-controls__inner">
+        <form class="bp-controls__filters" aria-label="Filters">
+          <fieldset class="bp-filter-group" aria-label="Gender filter">
+            <legend>Gender</legend>
+            <select id="bp-filter-gender" class="bp-filter" name="gender" aria-label="Filter by gender">
+              <option value="all">All</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+              <option value="Unisex">Unisex</option>
+            </select>
+          </fieldset>
+
+          <fieldset class="bp-filter-group" aria-label="Use type filter">
+            <legend>Use Type</legend>
+            <select id="bp-filter-use" class="bp-filter" name="use" aria-label="Filter by use type">
+              <option value="all">All</option>
+              <option value="Office">Office</option>
+              <option value="Travel">Travel</option>
+              <option value="School">School</option>
+              <option value="Outdoor">Outdoor</option>
+            </select>
+          </fieldset>
+
+          <fieldset class="bp-filter-group" aria-label="Capacity filter">
+            <legend>Capacity</legend>
+            <select id="bp-filter-capacity" class="bp-filter" name="capacity" aria-label="Filter by capacity">
+              <option value="all">All</option>
+              <option value="Small">Small (15-20L)</option>
+              <option value="Medium">Medium (20-30L)</option>
+              <option value="Large">Large (30L+)</option>
+            </select>
+          </fieldset>
+        </form>
+
+        <div class="bp-controls__sort" aria-label="Sort products">
+          <label for="bp-sort" class="visually-hidden">Sort</label>
+          <select id="bp-sort" class="bp-sort" aria-label="Sort backpacks by">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS GRID -->
+    <section class="bp-products" aria-label="Backpack products">
+      <h2 class="visually-hidden">Backpacks</h2>
+      <div class="bp-products__grid" id="bp-products-grid">
+        <!-- Each card reuses .product-card to keep modal/cart compatibility.
+             data-* attributes include capacity and laptop_size for modal display. -->
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP001"
+          data-name="Atlas 15.6” Laptop Travel Backpack"
+          data-price="15900"
+          data-brand="Atlas"
+          data-type="Travel"
+          data-material="Waterproof Polyester"
+          data-gender="Unisex"
+          data-capacity="30L"
+          data-laptop="15.6\"
+          data-image="https://img.drz.lazcdn.com/static/pk/p/a54c97726cc6502696d34aa5b0288abf.png_720x720q80.png"
+          data-description="Spacious travel backpack with padded laptop sleeve, reinforced base and waterproof shell for reliable protection.">
+          <div class="product-card__img">
+            <img src="https://img.drz.lazcdn.com/static/pk/p/a54c97726cc6502696d34aa5b0288abf.png_720x720q80.png" alt="Atlas 15.6” Laptop Travel Backpack — waterproof polyester" />
+          </div>
+          <h4 class="product-card__name">Atlas 15.6” Laptop Travel Backpack</h4>
+          <p class="product-card__meta-line">Brand: Atlas • Material: Waterproof Polyester</p>
+          <p class="product-card__meta-line">Use: Travel • Capacity: 30L • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 15,900</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP001" data-name="Atlas 15.6” Laptop Travel Backpack" data-price="15900"
+              data-brand="Atlas" data-type="Travel" data-material="Waterproof Polyester" data-gender="Unisex"
+              data-capacity="30L" data-laptop="15.6\" data-image="https://img.drz.lazcdn.com/static/pk/p/a54c97726cc6502696d34aa5b0288abf.png_720x720q80.png"
+              data-description="Spacious travel backpack with padded laptop sleeve, reinforced base and waterproof shell for reliable protection.">View Details</a>
+
+            <!-- ADDED: Add to Cart button for BP001 (kept styling consistent with other pages) -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP001"
+              data-product-name="Atlas 15.6&quot; Laptop Travel Backpack"
+              data-product-category="Backpacks"
+              data-product-price="15900"
+              data-product-image="https://img.drz.lazcdn.com/static/pk/p/a54c97726cc6502696d34aa5b0288abf.png_720x720q80.png"
+              aria-label="Add Atlas 15.6&quot; Laptop Travel Backpack to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP002"
+          data-name="Metro 14” Commuter Backpack"
+          data-price="8999"
+          data-brand="MetroGear"
+          data-type="Office"
+          data-material="Cordura"
+          data-gender="Men"
+          data-capacity="20L"
+          data-laptop="14\""
+          data-image="https://media.cnn.com/api/v1/images/stellar/prod/liz-hund-coowoz-backpack-travel.jpg?c=16x9&q=h_833,w_1480,c_fill"
+          data-description="Slim commuter backpack with padded laptop pocket and organized compartments for daily office use.">
+          <div class="product-card__img">
+            <img src="https://media.cnn.com/api/v1/images/stellar/prod/liz-hund-coowoz-backpack-travel.jpg?c=16x9&q=h_833,w_1480,c_fill" alt="Metro 14” Commuter Backpack — cordura commuter pack" />
+          </div>
+          <h4 class="product-card__name">Metro 14” Commuter Backpack</h4>
+          <p class="product-card__meta-line">Brand: MetroGear • Material: Cordura</p>
+          <p class="product-card__meta-line">Use: Office • Capacity: 20L • Gender: Men</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 8,999</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP002" data-name="Metro 14” Commuter Backpack" data-price="8999"
+              data-brand="MetroGear" data-type="Office" data-material="Cordura" data-gender="Men"
+              data-capacity="20L" data-laptop="14\"" data-image="https://media.cnn.com/api/v1/images/stellar/prod/liz-hund-coowoz-backpack-travel.jpg?c=16x9&q=h_833,w_1480,c_fill"
+              data-description="Slim commuter backpack with padded laptop pocket and organized compartments for daily office use.">View Details</a>
+
+            <!-- ADDED -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP002"
+              data-product-name="Metro 14&quot; Commuter Backpack"
+              data-product-category="Backpacks"
+              data-product-price="8999"
+              data-product-image="https://media.cnn.com/api/v1/images/stellar/prod/liz-hund-coowoz-backpack-travel.jpg?c=16x9&q=h_833,w_1480,c_fill"
+              aria-label="Add Metro 14&quot; Commuter Backpack to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP003"
+          data-name="TrailPro 35L Hiking Pack"
+          data-price="17450"
+          data-brand="TrailPro"
+          data-type="Outdoor"
+          data-material="Ripstop Nylon"
+          data-gender="Unisex"
+          data-capacity="35L"
+          data-laptop="None"
+          data-image="https://cdn.thewirecutter.com/wp-content/media/2022/09/backpacks-2048px-9935.jpg?auto=webp&quality=75&width=1024"
+          data-description="Rugged hiking backpack with ventilated back panel, hydration compatibility and reinforced stitching.">
+          <div class="product-card__img">
+            <img src="https://cdn.thewirecutter.com/wp-content/media/2022/09/backpacks-2048px-9935.jpg?auto=webp&quality=75&width=1024" alt="TrailPro 35L Hiking Pack — ripstop nylon outdoor backpack" />
+          </div>
+          <h4 class="product-card__name">TrailPro 35L Hiking Pack</h4>
+          <p class="product-card__meta-line">Brand: TrailPro • Material: Ripstop Nylon</p>
+          <p class="product-card__meta-line">Use: Outdoor • Capacity: 35L • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 17,450</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP003" data-name="TrailPro 35L Hiking Pack" data-price="17450"
+              data-brand="TrailPro" data-type="Outdoor" data-material="Ripstop Nylon" data-gender="Unisex"
+              data-capacity="35L" data-laptop="None" data-image="https://cdn.thewirecutter.com/wp-content/media/2022/09/backpacks-2048px-9935.jpg?auto=webp&quality=75&width=1024"
+              data-description="Rugged hiking backpack with ventilated back panel, hydration compatibility and reinforced stitching.">View Details</a>
+
+            <!-- ADDED -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP003"
+              data-product-name="TrailPro 35L Hiking Pack"
+              data-product-category="Backpacks"
+              data-product-price="17450"
+              data-product-image="https://cdn.thewirecutter.com/wp-content/media/2022/09/backpacks-2048px-9935.jpg?auto=webp&quality=75&width=1024"
+              aria-label="Add TrailPro 35L Hiking Pack to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP004"
+          data-name="Campus 25L Student Backpack"
+          data-price="6999"
+          data-brand="Campus"
+          data-type="School"
+          data-material="Polyester"
+          data-gender="Unisex"
+          data-capacity="25L"
+          data-laptop="15\""
+          data-image="https://lh6.googleusercontent.com/proxy/0QkHQDDe0fbvDl0ppzYC6BR53Awgc2F5A5iEatsPbelAJlrh0YSXlb6crszBEZdDFsp6eaw-5RgrOBQs3xI7DMqBRadeu4wPwE32O6w2Nj1vIuHNoDW-X9r59RohGjw4XNhwvwJoSY2HhVIAS1OiwsL_EL27RgwqUQ"
+          data-description="Durable student backpack with dedicated laptop compartment and multiple pockets for books and accessories.">
+          <div class="product-card__img">
+            <img src="https://lh6.googleusercontent.com/proxy/0QkHQDDe0fbvDl0ppzYC6BR53Awgc2F5A5iEatsPbelAJlrh0YSXlb6crszBEZdDFsp6eaw-5RgrOBQs3xI7DMqBRadeu4wPwE32O6w2Nj1vIuHNoDW-X9r59RohGjw4XNhwvwJoSY2HhVIAS1OiwsL_EL27RgwqUQ" alt="Campus 25L Student Backpack — polyester student pack" />
+          </div>
+          <h4 class="product-card__name">Campus 25L Student Backpack</h4>
+          <p class="product-card__meta-line">Brand: Campus • Material: Polyester</p>
+          <p class="product-card__meta-line">Use: School • Capacity: 25L • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 6,999</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP004" data-name="Campus 25L Student Backpack" data-price="6999"
+              data-brand="Campus" data-type="School" data-material="Polyester" data-gender="Unisex"
+              data-capacity="25L" data-laptop="15\"" data-image="https://lh6.googleusercontent.com/proxy/0QkHQDDe0fbvDl0ppzYC6BR53Awgc2F5A5iEatsPbelAJlrh0YSXlb6crszBEZdDFsp6eaw-5RgrOBQs3xI7DMqBRadeu4wPwE32O6w2Nj1vIuHNoDW-X9r59RohGjw4XNhwvwJoSY2HhVIAS1OiwsL_EL27RgwqUQ"
+              data-description="Durable student backpack with dedicated laptop compartment and multiple pockets for books and accessories.">View Details</a>
+
+            <!-- ADDED -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP004"
+              data-product-name="Campus 25L Student Backpack"
+              data-product-category="Backpacks"
+              data-product-price="6999"
+              data-product-image="https://lh6.googleusercontent.com/proxy/0QkHQDDe0fbvDl0ppzYC6BR53Awgc2F5A5iEatsPbelAJlrh0YSXlb6crszBEZdDFsp6eaw-5RgrOBQs3xI7DMqBRadeu4wPwE32O6w2Nj1vIuHNoDW-X9r59RohGjw4XNhwvwJoSY2HhVIAS1OiwsL_EL27RgwqUQ"
+              aria-label="Add Campus 25L Student Backpack to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP005"
+          data-name="Stealth Anti-Theft 22L"
+          data-price="12450"
+          data-brand="Stealth"
+          data-type="Travel"
+          data-material="Anti-cut Polyester"
+          data-gender="Unisex"
+          data-capacity="22L"
+          data-laptop="15.6\""
+          data-image="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg"
+          data-description="Urban anti-theft backpack with hidden zips, RFID pocket and lockable compartments for secure travel.">
+          <div class="product-card__img">
+            <img src="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg" alt="Stealth Anti-Theft 22L — anti-cut polyester secure backpack" />
+          </div>
+          <h4 class="product-card__name">Stealth Anti-Theft 22L</h4>
+          <p class="product-card__meta-line">Brand: Stealth • Material: Anti-cut Polyester</p>
+          <p class="product-card__meta-line">Use: Travel • Capacity: 22L • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 12,450</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP005" data-name="Stealth Anti-Theft 22L" data-price="12450"
+              data-brand="Stealth" data-type="Travel" data-material="Anti-cut Polyester" data-gender="Unisex"
+              data-capacity="22L" data-laptop="15.6\"" data-image="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg"
+              data-description="Urban anti-theft backpack with hidden zips, RFID pocket and lockable compartments for secure travel.">View Details</a>
+
+            <!-- ADDED -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP005"
+              data-product-name="Stealth Anti-Theft 22L"
+              data-product-category="Backpacks"
+              data-product-price="12450"
+              data-product-image="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg"
+              aria-label="Add Stealth Anti-Theft 22L to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP006"
+          data-name="Lumen 18L Urban Daypack"
+          data-price="5599"
+          data-brand="Lumen"
+          data-type="Office"
+          data-material="Nylon"
+          data-gender="Women"
+          data-capacity="18L"
+          data-laptop="13\""
+          data-image="https://shop.samsonite.com/dw/image/v2/BBZB_PRD/on/demandware.static/-/Sites-product-catalog/default/dwd004e275/collections/_samsonite/detour/500x500/1444201612_TravelBP.jpg?sw=400&sh=400"
+          data-description="Compact city daypack with padded back and clean silhouette for lightweight office carry.">
+          <div class="product-card__img">
+            <img src="https://shop.samsonite.com/dw/image/v2/BBZB_PRD/on/demandware.static/-/Sites-product-catalog/default/dwd004e275/collections/_samsonite/detour/500x500/1444201612_TravelBP.jpg?sw=400&sh=400" alt="Lumen 18L Urban Daypack — nylon city pack" />
+          </div>
+          <h4 class="product-card__name">Lumen 18L Urban Daypack</h4>
+          <p class="product-card__meta-line">Brand: Lumen • Material: Nylon</p>
+          <p class="product-card__meta-line">Use: Office • Capacity: 18L • Gender: Women</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 5,599</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP006" data-name="Lumen 18L Urban Daypack" data-price="5599"
+              data-brand="Lumen" data-type="Office" data-material="Nylon" data-gender="Women"
+              data-capacity="18L" data-laptop="13\"" data-image="https://shop.samsonite.com/dw/image/v2/BBZB_PRD/on/demandware.static/-/Sites-product-catalog/default/dwd004e275/collections/_samsonite/detour/500x500/1444201612_TravelBP.jpg?sw=400&sh=400"
+              data-description="Compact city daypack with padded back and clean silhouette for lightweight office carry.">View Details</a>
+
+            <!-- ADDED -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP006"
+              data-product-name="Lumen 18L Urban Daypack"
+              data-product-category="Backpacks"
+              data-product-price="5599"
+              data-product-image="https://shop.samsonite.com/dw/image/v2/BBZB_PRD/on/demandware.static/-/Sites-product-catalog/default/dwd004e275/collections/_samsonite/detour/500x500/1444201612_TravelBP.jpg?sw=400&sh=400"
+              aria-label="Add Lumen 18L Urban Daypack to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP007"
+          data-name="Ranger 40L Expedition Pack"
+          data-price="22900"
+          data-brand="Ranger"
+          data-type="Outdoor"
+          data-material="High-density Ripstop"
+          data-gender="Unisex"
+          data-capacity="40L"
+          data-laptop="None"
+          data-image="https://d16aymak0y9zsb.cloudfront.net/Sportsplus/product/540x540/22092025/09094302_1_1758285817-1710712013643.jpg"
+          data-description="Heavy-duty expedition backpack with frame support, multiple compartments and adjustable harness system.">
+          <div class="product-card__img">
+            <img src="https://d16aymak0y9zsb.cloudfront.net/Sportsplus/product/540x540/22092025/09094302_1_1758285817-1710712013643.jpg" alt="Ranger 40L Expedition Pack — high-density ripstop backpack" />
+          </div>
+          <h4 class="product-card__name">Ranger 40L Expedition Pack</h4>
+          <p class="product-card__meta-line">Brand: Ranger • Material: High-density Ripstop</p>
+          <p class="product-card__meta-line">Use: Outdoor • Capacity: 40L • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 22,900</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP007" data-name="Ranger 40L Expedition Pack" data-price="22900"
+              data-brand="Ranger" data-type="Outdoor" data-material="High-density Ripstop" data-gender="Unisex"
+              data-capacity="40L" data-laptop="None" data-image="https://d16aymak0y9zsb.cloudfront.net/Sportsplus/product/540x540/22092025/09094302_1_1758285817-1710712013643.jpg"
+              data-description="Heavy-duty expedition backpack with frame support, multiple compartments and adjustable harness system.">View Details</a>
+
+            <!-- ADDED -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP007"
+              data-product-name="Ranger 40L Expedition Pack"
+              data-product-category="Backpacks"
+              data-product-price="22900"
+              data-product-image="https://d16aymak0y9zsb.cloudfront.net/Sportsplus/product/540x540/22092025/09094302_1_1758285817-1710712013643.jpg"
+              aria-label="Add Ranger 40L Expedition Pack to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP008"
+          data-name="Scout Mini 16L"
+          data-price="4299"
+          data-brand="Scout"
+          data-type="School"
+          data-material="Canvas"
+          data-gender="Kids"
+          data-capacity="16L"
+          data-laptop="None"
+          data-image="https://cdn.thewirecutter.com/wp-content/media/2022/09/backpacks-2048px-9904.jpg?auto=webp&quality=75&width=1024"
+          data-description="Lightweight canvas mini backpack for kids and small-day use with playful colorways.">
+          <div class="product-card__img">
+            <img src="https://cdn.thewirecutter.com/wp-content/media/2022/09/backpacks-2048px-9904.jpg?auto=webp&quality=75&width=1024" alt="Scout Mini 16L — canvas mini backpack" />
+          </div>
+          <h4 class="product-card__name">Scout Mini 16L</h4>
+          <p class="product-card__meta-line">Brand: Scout • Material: Canvas</p>
+          <p class="product-card__meta-line">Use: School • Capacity: 16L • Gender: Kids</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 4,299</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP008" data-name="Scout Mini 16L" data-price="4299"
+              data-brand="Scout" data-type="School" data-material="Canvas" data-gender="Kids"
+              data-capacity="16L" data-laptop="None" data-image="https://cdn.thewirecutter.com/wp-content/media/2022/09/backpacks-2048px-9904.jpg?auto=webp&quality=75&width=1024"
+              data-description="Lightweight canvas mini backpack for kids and small-day use with playful colorways.">View Details</a>
+
+            <!-- ADDED -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP008"
+              data-product-name="Scout Mini 16L"
+              data-product-category="Backpacks"
+              data-product-price="4299"
+              data-product-image="https://cdn.thewirecutter.com/wp-content/media/2022/09/backpacks-2048px-9904.jpg?auto=webp&quality=75&width=1024"
+              aria-label="Add Scout Mini 16L to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP009"
+          data-name="Pivot 28L Business Backpack"
+          data-price="13200"
+          data-brand="Pivot"
+          data-type="Office"
+          data-material="Saffiano Leather & Nylon"
+          data-gender="Unisex"
+          data-capacity="28L"
+          data-laptop="15.6\""
+          data-image="https://alpakagear.com/cdn/shop/files/ElementBackpackProAxoflux400DBlack_0001.jpg?v=1755589309&width=2048"
+          data-description="Refined business backpack with saffiano accents, quick-access pocket and dedicated tech compartment.">
+          <div class="product-card__img">
+            <img src="https://alpakagear.com/cdn/shop/files/ElementBackpackProAxoflux400DBlack_0001.jpg?v=1755589309&width=2048" alt="Pivot 28L Business Backpack — saffiano leather and nylon" />
+          </div>
+          <h4 class="product-card__name">Pivot 28L Business Backpack</h4>
+          <p class="product-card__meta-line">Brand: Pivot • Material: Saffiano Leather & Nylon</p>
+          <p class="product-card__meta-line">Use: Office • Capacity: 28L • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 13,200</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP009" data-name="Pivot 28L Business Backpack" data-price="13200"
+              data-brand="Pivot" data-type="Office" data-material="Saffiano Leather & Nylon" data-gender="Unisex"
+              data-capacity="28L" data-laptop="15.6\"" data-image="https://alpakagear.com/cdn/shop/files/ElementBackpackProAxoflux400DBlack_0001.jpg?v=1755589309&width=2048"
+              data-description="Refined business backpack with saffiano accents, quick-access pocket and dedicated tech compartment.">View Details</a>
+
+            <!-- ADDED -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP009"
+              data-product-name="Pivot 28L Business Backpack"
+              data-product-category="Backpacks"
+              data-product-price="13200"
+              data-product-image="https://alpakagear.com/cdn/shop/files/ElementBackpackProAxoflux400DBlack_0001.jpg?v=1755589309&width=2048"
+              aria-label="Add Pivot 28L Business Backpack to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card bp-product" tabindex="0"
+          data-id="BP010"
+          data-name="Voyager 32L Weekend Backpack"
+          data-price="17950"
+          data-brand="Voyager"
+          data-type="Travel"
+          data-material="Ballistic Nylon"
+          data-gender="Unisex"
+          data-capacity="32L"
+          data-laptop="15.6\""
+          data-image="https://katespade.scene7.com/is/image/KateSpade/KH078_001?$mobileProductTile$"
+          data-description="Expandable weekend backpack with lockable zips, reinforced handles and multiple packing compartments.">
+          <div class="product-card__img">
+            <img src="https://katespade.scene7.com/is/image/KateSpade/KH078_001?$mobileProductTile$" alt="Voyager 32L Weekend Backpack — ballistic nylon travel pack" />
+          </div>
+          <h4 class="product-card__name">Voyager 32L Weekend Backpack</h4>
+          <p class="product-card__meta-line">Brand: Voyager • Material: Ballistic Nylon</p>
+          <p class="product-card__meta-line">Use: Travel • Capacity: 32L • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 17,950</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="BP010" data-name="Voyager 32L Weekend Backpack" data-price="17950"
+              data-brand="Voyager" data-type="Travel" data-material="Ballistic Nylon" data-gender="Unisex"
+              data-capacity="32L" data-laptop="15.6\"" data-image="https://katespade.scene7.com/is/image/KateSpade/KH078_001?$mobileProductTile$"
+              data-description="Expandable weekend backpack with lockable zips, reinforced handles and multiple packing compartments.">View Details</a>
+
+            <!-- ADDED -->
+            <button
+              class="btn btn--primary add-to-cart"
+              data-add-to-cart
+              data-product-id="BP010"
+              data-product-name="Voyager 32L Weekend Backpack"
+              data-product-category="Backpacks"
+              data-product-price="17950"
+              data-product-image="https://katespade.scene7.com/is/image/KateSpade/KH078_001?$mobileProductTile$"
+              aria-label="Add Voyager 32L Weekend Backpack to cart"
+            >Add to Cart</button>
+          </div>
+        </article>
+
+
+
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="bp-benefits" aria-label="Backpack benefits">
+      <h3 class="section-title">Why Choose Our Backpacks</h3>
+      <div class="bp-benefits__grid">
+        <article class="benefit-card">
+          <div class="benefit-card__icon" aria-hidden="true">🎒</div>
+          <h4>Ergonomic & Comfortable Straps</h4>
+          <p>Padded straps and breathable back panels reduce fatigue on long days.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-card__icon" aria-hidden="true">💻</div>
+          <h4>Laptop Protection</h4>
+          <p>Padded sleeves with secure closures protect your devices.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-card__icon" aria-hidden="true">📦</div>
+          <h4>Multiple Compartments</h4>
+          <p>Organized storage for gadgets, documents and travel essentials.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-card__icon" aria-hidden="true">☔</div>
+          <h4>Water-Resistant Materials</h4>
+          <p>Weather-ready fabrics keep contents dry during commutes and trips.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bp-cta" aria-label="Call to action">
+      <h3>Carry More. Travel Smarter.</h3>
+      <p>Explore trusted brands or contact our team for tailored recommendations.</p>
+      <a class="btn btn--primary" href="brands.html">Browse Brands</a>
+      <a class="btn btn--outline" href="contact.html">Contact Us</a>
+    </section>
+
+  </main>
+
+  <!-- reuse modal and site scripts (no duplication) -->
+  <script src="modal.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="backpacks.js" defer></script>
+  <script src="add-to-cart.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+/* Mobile-first cart styles for BagBag. Prefix classes with "cart-". */
+
+:root {
+	--brand: #c99b87;
+	--muted: #6b6b6b;
+	--text: #11181f;
+	--bg: #fff;
+}
+
+body {
+	background: #fffaf7;
+	color: var(--text);
+	font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+	margin: 0;
+}
+
+/* Hero */
+.cart-hero {
+	padding: 1rem;
+	background: linear-gradient(180deg, #fff8f5, #fff);
+}
+
+.cart-hero__content h1 {
+	margin: 0;
+	font-size: 1.25rem;
+	text-align: center;
+}
+
+.cart-hero__subtitle {
+	margin: .4rem 0 0;
+	color: var(--muted);
+	text-align: center;
+}
+
+/* Panel layout */
+.cart-panel {
+	padding: 1rem;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.cart-panel__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+/* Items column */
+.cart-items {
+	order: 1;
+}
+
+.cart-items__list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+/* Cart item card */
+.cart-item {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+	padding: 0.75rem;
+	background: var(--bg);
+	border-radius: 8px;
+	box-shadow: 0 6px 18px rgba(17, 24, 31, 0.04);
+}
+
+.cart-item__img {
+	width: 84px;
+	height: 84px;
+	border-radius: 6px;
+	overflow: hidden;
+	flex-shrink: 0;
+	background: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cart-item__img img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.cart-item__meta {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.cart-item__title {
+	font-weight: 600;
+	margin: 0;
+	font-size: 1rem;
+}
+
+.cart-item__cat {
+	font-size: .9rem;
+	color: var(--muted);
+}
+
+.cart-item__price {
+	font-weight: 700;
+	color: var(--text);
+}
+
+/* Quantity controls */
+.cart-item__controls {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	margin-top: .5rem;
+}
+
+.cart-qty {
+	display: inline-flex;
+	align-items: center;
+	gap: .4rem;
+	border: 1px solid #eee;
+	border-radius: 8px;
+	padding: .25rem;
+}
+
+.cart-qty button {
+	background: transparent;
+	border: 0;
+	padding: .45rem .55rem;
+	cursor: pointer;
+	font-size: 1rem;
+}
+
+.cart-qty button:focus {
+	outline: 3px solid rgba(17, 24, 31, 0.08);
+	border-radius: 6px;
+}
+
+.cart-qty__value {
+	min-width: 28px;
+	text-align: center;
+	font-weight: 600;
+}
+
+/* Remove button */
+.cart-item__remove {
+	background: transparent;
+	border: 0;
+	color: #b00020;
+	cursor: pointer;
+	padding: .25rem;
+	font-size: .9rem;
+}
+
+/* Empty state */
+.cart-empty {
+	text-align: center;
+	padding: 2rem;
+}
+
+.cart-empty__msg {
+	font-size: 1.1rem;
+	margin-bottom: 1rem;
+}
+
+/* Summary column */
+.cart-summary {
+	order: 2;
+	background: var(--bg);
+	padding: 1rem;
+	border-radius: 8px;
+	box-shadow: 0 8px 26px rgba(17, 24, 31, 0.06);
+}
+
+.cart-summary h3 {
+	margin: 0 0 .6rem;
+	font-size: 1.05rem;
+}
+
+.cart-summary__line {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: .5rem;
+	color: var(--muted);
+}
+
+.cart-summary__line--total {
+	font-weight: 700;
+	color: var(--text);
+	font-size: 1.05rem;
+}
+
+/* Buttons */
+.cart-btn {
+	display: inline-block;
+	text-align: center;
+	padding: .75rem 1rem;
+	border-radius: 8px;
+	cursor: pointer;
+	text-decoration: none;
+	border: 0;
+}
+
+.cart-btn--primary {
+	background: var(--brand);
+	color: #fff;
+	width: 100%;
+}
+
+.cart-btn--ghost {
+	background: transparent;
+	border: 1px solid #eee;
+	color: var(--text);
+	width: 100%;
+}
+
+/* Actions area */
+.cart-summary__actions {
+	display: flex;
+	gap: .5rem;
+	flex-direction: column;
+	margin-top: 1rem;
+}
+
+/* Accessibility */
+a:focus,
+button:focus,
+input:focus {
+	outline-offset: 2px;
+}
+
+/* Desktop: side-by-side layout */
+@media (min-width: 760px) {
+	.cart-panel__inner {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 1.5rem;
+	}
+
+	.cart-items {
+		flex: 1 1 65%;
+		order: 1;
+	}
+
+	.cart-summary {
+		flex: 0 0 35%;
+		order: 2;
+	}
+
+	.cart-item {
+		gap: 1rem;
+	}
+
+	.cart-item__img {
+		width: 110px;
+		height: 110px;
+	}
+}
+
+/* Comments:
+ - Mobile-first: stacked layout improves scanning and touch interactions.
+ - Desktop media query moves summary to the right for quick checkout access.
+*/

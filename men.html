@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BagBag — Men’s Collection</title>
+    <!-- Keep global site styles for visual consistency -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="men.css" />
+  <!-- Add modal styles for product detail modal -->
+  <link rel="stylesheet" href="modal.css" />
+  <!-- ADDED: visual polish and layout improvements (mobile-first) -->
+  <link rel="stylesheet" href="ui-enhancements.css" />
+</head>
+<body>
+  	<header class="site-header" role="banner">
+		<nav class="navbar" role="navigation" aria-label="Main Navigation" id="main-nav">
+			<div class="nav-inner">
+				<a href="#" class="brand" aria-label="BagBag home">BagBag</a>
+
+				<button class="hamburger" id="mobile-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="hamburger-box">
+						<span class="hamburger-inner"></span>
+					</span>
+				</button>
+
+				<ul class="nav-links" id="primary-menu">
+					<li><a href="index.html" class="nav-link">Home</a></li>
+					<li><a href="men.html" class="nav-link">Men</a></li>
+					<li><a href="women.html" class="nav-link">Women</a></li>
+					<li class="has-dropdown">
+						<button class="drop-toggle" id="categories-toggle" aria-haspopup="true" aria-controls="categories-menu" aria-expanded="false">Categories</button>
+						<ul class="dropdown-menu" id="categories-menu" role="menu" aria-label="Categories">
+							<li role="none"><a role="menuitem" href="bags.html" class="dropdown-link">Bags</a></li>
+							<li role="none"><a role="menuitem" href="sling-bags.html" class="dropdown-link">Sling Bags</a></li>
+							<li role="none"><a role="menuitem" href="backpacks.html" class="dropdown-link">Backpacks</a></li>
+						</ul>
+					</li>
+					<!-- <li><a href="#" class="nav-link">Brands</a></li> -->
+					<li><a href="gallery.html" class="nav-link">Gallery</a></li>
+					<li><a href="contact.html" class="nav-link">Contact Us</a></li>
+
+					<!-- Added: Cart icon and Auth control in navigation.
+					     WHY: provide global access to cart and login/logout. Kept as additional <li> entries to avoid refactoring nav layout. -->
+					<li class="nav-controls">
+						<a href="cart.html" class="nav-link nav-cart" aria-label="View cart">
+							<span class="nav-cart__icon" aria-hidden="true">🛒</span>
+							<!-- badge updated by add-to-cart.js -->
+							<span id="nav-cart-badge" class="nav-cart__badge" aria-hidden="true" style="display:none">0</span>
+						</a>
+					</li>
+					<li class="nav-controls">
+						<!-- This button text is updated dynamically by add-to-cart.js (Sign In / Logout) -->
+						<button id="nav-auth" class="nav-link nav-btn" type="button" >Sign In</button>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+  <main>
+    <!-- MEN PAGE BANNER / HEADER -->
+    <section class="men-banner" aria-labelledby="men-banner-title">
+      <!-- Background image idea: leather textures & office setting (inline SVG decorative image for portability) -->
+      <div class="men-banner__bg" role="img" aria-hidden="true">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 420'><defs><linearGradient id='b' x1='0' x2='1'><stop offset='0' stop-color='%23201822'/><stop offset='1' stop-color='%23111416'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23b)'/><text x='50%' y='55%' fill='%23f6e9e2' font-family='Arial' font-size='40' text-anchor='middle'>Men’s Bag Collection</text></svg>" alt="Leather and office bags background" />
+      </div>
+      <div class="men-banner__inner">
+        <h1 id="men-banner-title" class="men-banner__title">Men’s Bag Collection</h1>
+        <p class="men-banner__subtitle">Durable materials, refined silhouettes and functional compartments—designed for work, travel and daily life.</p>
+        <a class="men-cta-btn" href="#men-products">Browse Men’s Bags</a>
+      </div>
+    </section>
+
+    <!-- CATEGORY FILTERS: touch-friendly filter buttons -->
+    <section class="men-filters" aria-label="Filter products">
+      <div class="men-filters__wrap" role="toolbar" aria-label="Category filters">
+        <button class="men-filter-btn" data-men-filter="all" aria-pressed="true">All</button>
+        <button class="men-filter-btn" data-men-filter="bags" aria-pressed="false">Men Bags</button>
+        <button class="men-filter-btn" data-men-filter="sling" aria-pressed="false">Men Sling Bags</button>
+        <button class="men-filter-btn" data-men-filter="backpack" aria-pressed="false">Men Backpacks</button>
+      </div>
+    </section>
+
+    <!-- MEN PRODUCTS GRID -->
+    <section id="men-products" class="men-products" aria-label="Men products">
+      <h2 class="men-section-title">All Men’s Bags</h2>
+
+      <!-- Grid container: responsive columns (1 / 2 / 3-4) -->
+      <div class="men-products__grid" id="men-products-grid">
+        <!-- Product cards: each card uses data-men-category for filtering (backpack / sling / bags) -->
+        <article class="men-product" data-men-category="backpack" aria-labelledby="p1-title">
+          <img class="men-product__img" src="https://vader-prod.s3.amazonaws.com/1753980436-mhl-slingbags-topodesigns-0410-688b9df999a1b.jpg" alt="Leather Office Backpack by UrbanCarry" />
+          <div class="men-product__body">
+            <h3 id="p1-title" class="men-product__name">Leather Office Backpack</h3>
+            <ul class="men-product__meta">
+              <li><strong>Category:</strong> Backpack</li>
+              <li><strong>Material:</strong> Full-grain Leather</li>
+              <li><strong>Brand:</strong> UrbanCarry</li>
+            </ul>
+            <div class="men-product__foot">
+              <span class="men-product__price">PKR 14,500</span>
+              <a class="men-product__btn" href="#">View Details</a>
+
+              <!-- CHANGED: added Add to Cart button with data attributes for shared handler -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="men-backpack-office"
+                data-product-name="Leather Office Backpack"
+                data-product-category="Backpack"
+                data-product-price="14500"
+                data-product-image="https://vader-prod.s3.amazonaws.com/1753980436-mhl-slingbags-topodesigns-0410-688b9df999a1b.jpg"
+                aria-label="Add Leather Office Backpack to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="men-product" data-men-category="bags" aria-labelledby="p2-title">
+          <img class="men-product__img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR60ubBnJmx4dtrzYCP2XIPsI4b32I9oCZmig&s" alt="Urban Canvas Messenger by TrailPro" />
+          <div class="men-product__body">
+            <h3 id="p2-title" class="men-product__name">Urban Canvas Messenger</h3>
+            <ul class="men-product__meta">
+              <li><strong>Category:</strong> Travel</li>
+              <li><strong>Material:</strong> Heavy-duty Canvas</li>
+              <li><strong>Brand:</strong> TrailPro</li>
+            </ul>
+            <div class="men-product__foot">
+              <span class="men-product__price">PKR 8,200</span>
+              <a class="men-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="men-canvas-messenger"
+                data-product-name="Urban Canvas Messenger"
+                data-product-category="Travel"
+                data-product-price="8200"
+                data-product-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR60ubBnJmx4dtrzYCP2XIPsI4b32I9oCZmig&s"
+                aria-label="Add Urban Canvas Messenger to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="men-product" data-men-category="bags" aria-labelledby="p3-title">
+          <img class="men-product__img" src="https://cdn.shopify.com/s/files/1/0759/2365/2916/files/276688_BLACK_2_e22e4e13-b57d-448a-92c5-160e45389ecf_540x.jpg" alt="Executive Leather Briefcase by NoblePack" />
+          <div class="men-product__body">
+            <h3 id="p3-title" class="men-product__name">Executive Leather Briefcase</h3>
+            <ul class="men-product__meta">
+              <li><strong>Category:</strong> Travel</li>
+              <li><strong>Material:</strong> Premium Leather</li>
+              <li><strong>Brand:</strong> NoblePack</li>
+            </ul>
+            <div class="men-product__foot">
+              <span class="men-product__price">PKR 16,900</span>
+              <a class="men-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="men-briefcase"
+                data-product-name="Executive Leather Briefcase"
+                data-product-category="Travel"
+                data-product-price="16900"
+                data-product-image="https://cdn.shopify.com/s/files/1/0759/2365/2916/files/276688_BLACK_2_e22e4e13-b57d-448a-92c5-160e45389ecf_540x.jpg"
+                aria-label="Add Executive Leather Briefcase to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="men-product" data-men-category="sling" aria-labelledby="p4-title">
+          <img class="men-product__img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQesYnXkanj_My4lZNxqZwgWe7NoQMV_Ecy2Q&s" alt="Compact Sling Bag by StreetEase" />
+          <div class="men-product__body">
+            <h3 id="p4-title" class="men-product__name">Compact Sling Bag</h3>
+            <ul class="men-product__meta">
+              <li><strong>Category:</strong> Sling</li>
+              <li><strong>Material:</strong> Polyester</li>
+              <li><strong>Brand:</strong> StreetEase</li>
+            </ul>
+            <div class="men-product__foot">
+              <span class="men-product__price">PKR 4,750</span>
+              <a class="men-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="men-sling-compact"
+                data-product-name="Compact Sling Bag"
+                data-product-category="Sling"
+                data-product-price="4750"
+                data-product-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQesYnXkanj_My4lZNxqZwgWe7NoQMV_Ecy2Q&s"
+                aria-label="Add Compact Sling Bag to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="men-product" data-men-category="backpack" aria-labelledby="p5-title">
+          <img class="men-product__img" src="https://antitheftbags.co.uk/wp-content/uploads/2022/03/Small-Black-Man-Bag-Waterproof-002.jpg" alt="Tech Organizer Backpack by GearShift" />
+          <div class="men-product__body">
+            <h3 id="p5-title" class="men-product__name">Tech Organizer Backpack</h3>
+            <ul class="men-product__meta">
+              <li><strong>Category:</strong> Backpack</li>
+              <li><strong>Material:</strong> Water-resistant Polyester</li>
+              <li><strong>Brand:</strong> GearShift</li>
+            </ul>
+            <div class="men-product__foot">
+              <span class="men-product__price">PKR 10,300</span>
+              <a class="men-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="men-tech-backpack"
+                data-product-name="Tech Organizer Backpack"
+                data-product-category="Backpack"
+                data-product-price="10300"
+                data-product-image="https://antitheftbags.co.uk/wp-content/uploads/2022/03/Small-Black-Man-Bag-Waterproof-002.jpg"
+                aria-label="Add Tech Organizer Backpack to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="men-product" data-men-category="sling" aria-labelledby="p6-title">
+          <img class="men-product__img" src="https://m.media-amazon.com/images/I/51sdcSOsrYL.jpg" alt="Vintage Leather Sling by RetroCraft" />
+          <div class="men-product__body">
+            <h3 id="p6-title" class="men-product__name">Vintage Leather Sling</h3>
+            <ul class="men-product__meta">
+              <li><strong>Category:</strong> Sling</li>
+              <li><strong>Material:</strong> Distressed Leather</li>
+              <li><strong>Brand:</strong> RetroCraft</li>
+            </ul>
+            <div class="men-product__foot">
+              <span class="men-product__price">PKR 7,800</span>
+              <a class="men-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="men-vintage-sling"
+                data-product-name="Vintage Leather Sling"
+                data-product-category="Sling"
+                data-product-price="7800"
+                data-product-image="https://m.media-amazon.com/images/I/51sdcSOsrYL.jpg"
+                aria-label="Add Vintage Leather Sling to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="men-product" data-men-category="bags" aria-labelledby="p7-title">
+          <img class="men-product__img" src="https://www.telegraph.co.uk/content/dam/luxury/2019/09/06/GettyImages-544219774_trans_NvBQzQNjv4Bq5yQLQqeH37t50SCyM4-zeKmM7PGrmz_msLjgavdLCgA.jpg?imwidth=640" alt="Weekend Duffel Bag by Voyageur" />
+          <div class="men-product__body">
+            <h3 id="p7-title" class="men-product__name">Weekend Duffel Bag</h3>
+            <ul class="men-product__meta">
+              <li><strong>Category:</strong> Travel</li>
+              <li><strong>Material:</strong> Canvas</li>
+              <li><strong>Brand:</strong> Voyageur</li>
+            </ul>
+            <div class="men-product__foot">
+              <span class="men-product__price">PKR 9,600</span>
+              <a class="men-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="men-duffel-weekend"
+                data-product-name="Weekend Duffel Bag"
+                data-product-category="Travel"
+                data-product-price="9600"
+                data-product-image="https://www.telegraph.co.uk/content/dam/luxury/2019/09/06/GettyImages-544219774_trans_NvBQzQNjv4Bq5yQLQqeH37t50SCyM4-zeKmM7PGrmz_msLjgavdLCgA.jpg?imwidth=640"
+                aria-label="Add Weekend Duffel Bag to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="men-product" data-men-category="backpack" aria-labelledby="p8-title">
+          <img class="men-product__img" src="https://kasuri.com.pk/wp-content/uploads/2025/01/variant-image-color-brown-3-430x430.jpeg" alt="Commuter Anti-theft Backpack by SafeRide" />
+          <div class="men-product__body">
+            <h3 id="p8-title" class="men-product__name">Commuter Anti-theft Backpack</h3>
+            <ul class="men-product__meta">
+              <li><strong>Category:</strong> Backpack</li>
+              <li><strong>Material:</strong> Polyester (anti-cut)</li>
+              <li><strong>Brand:</strong> SafeRide</li>
+            </ul>
+            <div class="men-product__foot">
+              <span class="men-product__price">PKR 12,450</span>
+              <a class="men-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="men-commuter-backpack"
+                data-product-name="Commuter Anti-theft Backpack"
+                data-product-category="Backpack"
+                data-product-price="12450"
+                data-product-image="https://kasuri.com.pk/wp-content/uploads/2025/01/variant-image-color-brown-3-430x430.jpeg"
+                aria-label="Add Commuter Anti-theft Backpack to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PRODUCT HIGHLIGHTS -->
+    <section class="men-highlights" aria-label="Product highlights">
+      <h2 class="men-section-title">Why Choose These Bags</h2>
+      <div class="men-highlights__grid">
+        <article class="men-highlight">
+          <div class="men-highlight__icon">🛠️</div>
+          <h3>Strong Material</h3>
+          <p>Full-grain leather, reinforced stitching and heavy-duty zippers for years of service.</p>
+        </article>
+        <article class="men-highlight">
+          <div class="men-highlight__icon">🎒</div>
+          <h3>Comfortable Straps</h3>
+          <p>Padded, adjustable straps engineered for long commutes and travel comfort.</p>
+        </article>
+        <article class="men-highlight">
+          <div class="men-highlight__icon">💼</div>
+          <h3>Office & Travel Friendly</h3>
+          <p>Organized compartments for laptop, documents and travel essentials.</p>
+        </article>
+        <article class="men-highlight">
+          <div class="men-highlight__icon">⏳</div>
+          <h3>Long-lasting Quality</h3>
+          <p>Quality-controlled manufacturing and warranty-backed finishes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="men-cta" aria-label="Call to action">
+      <h2 class="men-cta__title">Find the Perfect Bag for Your Daily Journey</h2>
+      <a href="index.html#brands" class="men-cta__btn">View Brands</a>
+    </section>
+  </main>
+
+  <!-- Ensure modal script is loaded so View Details on this page work -->
+  <script src="modal.js" defer></script>
+  <script src="men.js" defer></script>
+  <!-- CHANGED: load add-to-cart.js so Add to Cart buttons work on this page.
+     WHY: enables the same shared handler used across site, avoiding duplicate logic. -->
+  <script src="add-to-cart.js" defer></script>
+</body>
+</html>

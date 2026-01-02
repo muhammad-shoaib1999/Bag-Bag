@@ -1,0 +1,99 @@
+/* Product Detail Modal (bb-modal-*)
+   Mobile-first, accessible, and namespaced to avoid conflicts.
+   - Overlay covers viewport.
+   - Modal box scrollable on small screens.
+   - Desktop: side-by-side image + details.
+   - Comments explain each block.
+*/
+
+/* Overlay: full screen, semi-opaque */
+.bb-modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(4,8,15,0.6);
+  display:none; /* hidden by default */
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Show overlay when active */
+.bb-modal-overlay.bb-modal-open{display:flex;}
+
+/* Modal container: centered, responsive width, scrollable on mobile */
+.bb-modal{
+  width:100%;
+  max-width:980px;
+  margin:18px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 20px 50px rgba(2,6,23,0.45);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  max-height:92vh;
+  transform:translateY(12px) scale(.995);
+  opacity:0;
+  transition:transform 260ms cubic-bezier(.2,.9,.2,1), opacity 180ms ease;
+}
+
+/* Open state animation */
+.bb-modal-overlay.bb-modal-open .bb-modal{
+  transform:translateY(0) scale(1);
+  opacity:1;
+}
+
+/* Header: title + close */
+.bb-modal__header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  border-bottom:1px solid #f1f1f1;
+  background:linear-gradient(90deg,#fff,#faf9f8);
+}
+.bb-modal__title{font-size:1rem;color:#111;font-weight:700;margin:0}
+.bb-modal__close{
+  background:transparent;border:0;font-size:18px;cursor:pointer;color:#333;padding:8px;border-radius:8px;
+}
+.bb-modal__close:focus{outline:3px solid rgba(176,107,71,0.12);}
+
+/* Body layout: stacked on mobile (image first), side-by-side on larger screens */
+.bb-modal__body{display:flex;flex-direction:column;gap:12px;padding:14px;overflow:auto}
+
+/* Image area */
+.bb-modal__media{width:100%;border-radius:8px;overflow:hidden;flex:0 0 auto}
+.bb-modal__media img{width:100%;height:auto;display:block;object-fit:cover}
+
+/* Details area */
+.bb-modal__details{display:flex;flex-direction:column;gap:10px}
+.bb-modal__meta{color:#666;font-size:0.95rem;display:flex;flex-wrap:wrap;gap:10px}
+.bb-modal__price{color:#b06b47;font-weight:800;font-size:1.1rem}
+.bb-modal__desc{color:#333;line-height:1.35;font-size:0.96rem}
+
+/* Options row */
+.bb-modal__options{display:flex;flex-direction:row;gap:10px;align-items:center;flex-wrap:wrap}
+.bb-modal__color-swatch{
+  width:34px;height:34px;border-radius:6px;border:1px solid #e6e6e6;cursor:pointer;box-sizing:border-box;
+}
+.bb-modal__qty{display:flex;align-items:center;gap:8px}
+.bb-modal__qty button{padding:6px 10px;border-radius:6px;border:1px solid #e6e6e6;background:#fff;cursor:pointer}
+
+/* Add to cart button and toast */
+.bb-modal__actions{display:flex;gap:12px;align-items:center;margin-top:6px}
+.bb-modal__add{background:#b06b47;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+.bb-modal__add:focus{outline:3px solid rgba(176,107,71,0.12)}
+.bb-modal__toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#111;color:#fff;padding:10px 14px;border-radius:8px;box-shadow:0 8px 24px rgba(2,6,23,0.4);display:none;z-index:3000;
+}
+
+/* Desktop: side-by-side layout */
+@media (min-width:880px){
+  .bb-modal__body{flex-direction:row;padding:18px}
+  .bb-modal__media{flex:0 0 48%;max-width:48%}
+  .bb-modal__details{flex:1 1 52%;max-width:52%}
+}
+
+/* Accessibility helpers */
+.bb-modal__sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

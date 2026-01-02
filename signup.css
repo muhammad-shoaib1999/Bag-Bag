@@ -1,0 +1,79 @@
+/* Mobile-first styles for signup page. Colors chosen to complement existing site palette. */
+
+/* Utility: visually-hidden for accessible legends/labels */
+.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+/* Page layout */
+.signup-hero {
+	display:flex;
+	align-items:center;
+	gap:1rem;
+	padding:1.25rem;
+	background-color: #fff8f5;
+}
+.signup-hero__svg { width: 40%; max-width:320px; height:auto; display:block; }
+.signup-hero__content { flex:1; padding:0.25rem 0; }
+.signup-hero__title { font-size:1.5rem; margin:0 0 .25rem; color:#11181f; }
+.signup-hero__subtitle { margin:0; color:#4b4b4b; line-height:1.4; }
+
+/* Panel containing form + trust */
+.signup-panel { padding:1rem; background:#ffffff; }
+.signup-panel__inner { display:flex; flex-direction:column; gap:1.25rem; max-width:960px; margin:0 auto; }
+
+/* Form */
+.signup-form { background:#fff; border-radius:8px; padding:1rem; box-shadow:0 4px 18px rgba(17,24,31,0.06); }
+.signup-form__title { margin:0 0 .5rem; font-size:1.125rem; color:#11181f; }
+.signup-form__desc { margin:0 0 0.75rem; color:#5b5b5b; font-size:.95rem; }
+
+.signup-fieldset { border:0; padding:0; margin:0; }
+.signup-form__row { margin-bottom:0.75rem; display:flex; flex-direction:column; }
+.signup-label { font-size:.9rem; margin-bottom:.35rem; color:#222; }
+.signup-input { padding:.65rem .75rem; border:1px solid #e6e6e6; border-radius:6px; font-size:1rem; outline:none; background:#fff; color:#111; }
+.signup-input:focus { border-color:#c99b87; box-shadow:0 0 0 3px rgba(201,155,135,0.08); }
+
+/* Password wrapper + toggle */
+.signup-password-wrap { display:flex; align-items:center; gap:0.5rem; }
+.signup-input--password { flex:1; }
+.signup-password-toggle { background:transparent; border:1px solid #e6e6e6; padding:.5rem .6rem; border-radius:6px; font-size:.9rem; cursor:pointer; color:#333; }
+.signup-password-toggle:focus { outline:3px solid rgba(17,24,31,0.08); }
+
+/* Hints and errors */
+.signup-hint { font-size:.85rem; color:#6b6b6b; margin-top:.35rem; }
+.signup-error { color:#b00020; font-size:.85rem; margin-top:.25rem; min-height:1.1em; }
+
+/* Checkboxes row */
+.signup-checkbox-row { display:flex; align-items:center; gap:.5rem; }
+.signup-checkbox { width:18px; height:18px; }
+.signup-checkbox-label { font-size:.95rem; color:#222; }
+
+/* Actions */
+.signup-form__actions { display:flex; flex-direction:column; gap:.5rem; margin-top:.5rem; }
+.signup-btn { display:inline-block; text-decoration:none; border:0; padding:.75rem 1rem; border-radius:8px; cursor:pointer; font-weight:600; }
+.signup-btn--primary { background:#c99b87; color:#fff; }
+.signup-link { color:#11181f; text-decoration:underline; font-size:.95rem; }
+
+/* Trust cards */
+.signup-trust { display:flex; gap:.75rem; flex-wrap:wrap; align-items:stretch; }
+.signup-trust__card { flex:1 1 30%; background:#fffaf7; border-radius:8px; padding:.75rem; display:flex; gap:.5rem; align-items:center; box-shadow:0 3px 10px rgba(17,24,31,0.04); }
+.signup-trust__icon { font-size:1.5rem; }
+.signup-trust__title { margin:0; font-size:.95rem; color:#111; }
+
+/* Success area */
+.signup-success { max-width:760px; margin:1.25rem auto; padding:1rem; background:#f3fff7; border-radius:8px; box-shadow:0 4px 12px rgba(11,90,46,0.06); }
+
+/* Focus states for accessibility */
+a:focus, button:focus, input:focus { outline-offset:2px; }
+
+/* Media queries: desktop adjustments */
+@media (min-width: 760px) {
+	.signup-panel__inner { flex-direction:row; align-items:flex-start; gap:2rem; }
+	.signup-form { flex: 0 0 60%; padding:1.5rem; }
+	.signup-trust { flex: 0 0 35%; flex-direction:column; }
+	.signup-hero { padding:2rem; }
+	.signup-hero__svg { width:50%; max-width:420px; }
+}
+
+/* Comments:
+   - Avoid overriding global typography and spacing; these are local styles for signup components.
+   - Focus styles are intentionally visible to improve keyboard navigation.
+*/

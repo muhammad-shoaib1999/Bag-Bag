@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BagBag Gallery</title>
+
+  <!-- reuse global site styles for consistency -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- gallery-specific styles -->
+  <link rel="stylesheet" href="gallery.css" />
+  <!-- reuse modal.css for consistent modal visuals/animations (no modal.js duplication) -->
+  <link rel="stylesheet" href="modal.css" />
+</head>
+<body>
+	<header class="site-header" role="banner">
+		<nav class="navbar" role="navigation" aria-label="Main Navigation" id="main-nav">
+			<div class="nav-inner">
+				<a href="#" class="brand" aria-label="BagBag home">BagBag</a>
+
+				<button class="hamburger" id="mobile-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="hamburger-box">
+						<span class="hamburger-inner"></span>
+					</span>
+				</button>
+
+				<ul class="nav-links" id="primary-menu">
+					<li><a href="index.html" class="nav-link">Home</a></li>
+					<li><a href="men.html" class="nav-link">Men</a></li>
+					<li><a href="women.html" class="nav-link">Women</a></li>
+					<li class="has-dropdown">
+						<button class="drop-toggle" id="categories-toggle" aria-haspopup="true" aria-controls="categories-menu" aria-expanded="false">Categories</button>
+						<ul class="dropdown-menu" id="categories-menu" role="menu" aria-label="Categories">
+							<li role="none"><a role="menuitem" href="bags.html" class="dropdown-link">Bags</a></li>
+							<li role="none"><a role="menuitem" href="sling-bags.html" class="dropdown-link">Sling Bags</a></li>
+							<li role="none"><a role="menuitem" href="backpacks.html" class="dropdown-link">Backpacks</a></li>
+						</ul>
+					</li>
+					<!-- <li><a href="#" class="nav-link">Brands</a></li> -->
+					<li><a href="gallery.html" class="nav-link">Gallery</a></li>
+					<li><a href="contact.html" class="nav-link">Contact Us</a></li>
+
+					<!-- Added: Cart icon and Auth control in navigation.
+					     WHY: provide global access to cart and login/logout. Kept as additional <li> entries to avoid refactoring nav layout. -->
+					<li class="nav-controls">
+						<a href="cart.html" class="nav-link nav-cart" aria-label="View cart">
+							<span class="nav-cart__icon" aria-hidden="true">🛒</span>
+							<!-- badge updated by add-to-cart.js -->
+							<span id="nav-cart-badge" class="nav-cart__badge" aria-hidden="true" style="display:none">0</span>
+						</a>
+					</li>
+					<li class="nav-controls">
+						<!-- This button text is updated dynamically by add-to-cart.js (Sign In / Logout) -->
+						<button id="nav-auth" class="nav-link nav-btn" type="button" >Sign In</button>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+  <main class="gallery-page" id="gallery-page">
+    <!-- HERO: mobile-first layout; image sits above text for small screens for readability -->
+    <section class="gallery-hero" aria-label="BagBag Gallery hero">
+      <div class="gallery-hero__media" aria-hidden="true">
+        <picture>
+          <source media="(min-width:1024px)" srcset="https://img.drz.lazcdn.com/static/pk/p/debdf424d4e4d1f2b8a728416e2c0757.jpg_960x960q80.jpg_.webp">
+          <source media="(min-width:640px)" srcset="https://img.drz.lazcdn.com/static/pk/p/debdf424d4e4d1f2b8a728416e2c0757.jpg_960x960q80.jpg_.webp">
+          <img src="https://img.drz.lazcdn.com/static/pk/p/debdf424d4e4d1f2b8a728416e2c0757.jpg_960x960q80.jpg_.webp" style="height: 400px !important;" alt="Assorted bags and lifestyle setup showing craftsmanship and style" />
+        </picture>
+      </div>
+      <div class="gallery-hero__content">
+        <h1 class="gallery-hero__title">BagBag Gallery</h1>
+        <p class="gallery-hero__subtitle">Craftsmanship, style and lifestyle shots — explore our collections in detailed imagery.</p>
+      </div>
+    </section>
+
+    <!-- GALLERY GRID: semantic list of figures. Grid is responsive (2/3/4 columns). -->
+    <section class="gallery-grid" aria-label="Image gallery">
+      <h2 class="visually-hidden">BagBag image gallery</h2>
+      <div class="gallery-grid__inner" id="gallery-grid">
+        <!-- Each figure item includes data-full and download filename used by gallery.js -->
+        <figure class="gallery-item">
+          <img src="https://stylo.pk/cdn/shop/files/P3626618_2_6d3f76e5-19f8-4f03-b211-b18230ec1d16.jpg?v=1756920902"
+               alt="Elegant vegan leather tote on neutral background"
+               loading="lazy"
+               data-full="https://stylo.pk/cdn/shop/files/P3626618_2_6d3f76e5-19f8-4f03-b211-b18230ec1d16.jpg?v=1756920902"
+               data-fname="bagbag-tote-01.jpg" />
+          <figcaption class="gallery-item__caption">Vegan Leather Tote</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download="https://stylo.pk/cdn/shop/files/P3626618_2_6d3f76e5-19f8-4f03-b211-b18230ec1d16.jpg?v=1756920902" href="https://stylo.pk/cdn/shop/files/P3626618_2_6d3f76e5-19f8-4f03-b211-b18230ec1d16.jpg?v=1756920902"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://m.media-amazon.com/images/I/51sdcSOsrYL.jpg"
+               alt="Durable travel backpack on outdoor surface"
+               loading="lazy"
+               data-full="https://m.media-amazon.com/images/I/51sdcSOsrYL.jpg"
+               data-fname="bagbag-backpack-01.jpg" />
+          <figcaption class="gallery-item__caption">Travel Backpack</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download href="https://m.media-amazon.com/images/I/51sdcSOsrYL.jpg"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg"
+               alt="Business backpack with saffiano accents on desk"
+               loading="lazy"
+               data-full="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg"
+               data-fname="bagbag-business-01.jpg" />
+          <figcaption class="gallery-item__caption">Business Backpack</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download href="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg"
+               alt="Compact sling bag on city bench"
+               loading="lazy"
+               data-full="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg"
+               data-fname="bagbag-sling-01.jpg" />
+          <figcaption class="gallery-item__caption">Compact Sling</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download="bagbag-sling-01.jpg" href="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://img.drz.lazcdn.com/static/pk/p/debdf424d4e4d1f2b8a728416e2c0757.jpg_960x960q80.jpg_.webp"
+               alt="Evening clutch on textured surface"
+               loading="lazy"
+               data-full="https://img.drz.lazcdn.com/static/pk/p/debdf424d4e4d1f2b8a728416e2c0757.jpg_960x960q80.jpg_.webp"
+               data-fname="bagbag-clutch-01.jpg" />
+          <figcaption class="gallery-item__caption">Evening Clutch</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download="bagbag-clutch-01.jpg" href="https://img.drz.lazcdn.com/static/pk/p/debdf424d4e4d1f2b8a728416e2c0757.jpg_960x960q80.jpg_.webp"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://antitheftbags.co.uk/wp-content/uploads/2022/03/Small-Black-Man-Bag-Waterproof-002.jpg"
+               alt="Canvas weekend satchel near travel accessories"
+               loading="lazy"
+               data-full="https://antitheftbags.co.uk/wp-content/uploads/2022/03/Small-Black-Man-Bag-Waterproof-002.jpg"
+               data-fname="bagbag-satchel-01.jpg" />
+          <figcaption class="gallery-item__caption">Weekend Satchel</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download="bagbag-satchel-01.jpg" href="https://antitheftbags.co.uk/wp-content/uploads/2022/03/Small-Black-Man-Bag-Waterproof-002.jpg"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://sephani.pk/1717-large_default/yellow-mini-shoulder-bag-for-women.jpg"
+               alt="Camera backpack with modular compartments"
+               loading="lazy"
+               data-full="https://sephani.pk/1717-large_default/yellow-mini-shoulder-bag-for-women.jpg"
+               data-fname="bagbag-camera-01.jpg" />
+          <figcaption class="gallery-item__caption">Camera Backpack</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download="bagbag-camera-01.jpg" href="https://sephani.pk/1717-large_default/yellow-mini-shoulder-bag-for-women.jpg"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg"
+               alt="Expandable travel backpack near luggage"
+               loading="lazy"
+               data-full="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg"
+               data-fname="bagbag-travel-01.jpg" />
+          <figcaption class="gallery-item__caption">Expandable Travel Bag</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download="bagbag-travel-01.jpg" href="https://www.rei.com/dam/hoskins_091823_0738_web_med.jpeg"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://pk.sapphireonline.pk/dw/image/v2/BKSB_PRD/on/demandware.static/-/Sites-sapphire-master-catalog/default/dw343184c0/images/Sept25/8thSept25/000000HB1702_2.JPG?sw=1000&sh=1200"
+               alt="Leather office bag on desk with laptop"
+               loading="lazy"
+               data-full="https://pk.sapphireonline.pk/dw/image/v2/BKSB_PRD/on/demandware.static/-/Sites-sapphire-master-catalog/default/dw343184c0/images/Sept25/8thSept25/000000HB1702_2.JPG?sw=1000&sh=1200"
+               data-fname="bagbag-office-01.jpg" />
+          <figcaption class="gallery-item__caption">Office Leather Bag</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download="bagbag-office-01.jpg" href="https://pk.sapphireonline.pk/dw/image/v2/BKSB_PRD/on/demandware.static/-/Sites-sapphire-master-catalog/default/dw343184c0/images/Sept25/8thSept25/000000HB1702_2.JPG?sw=1000&sh=1200"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg"
+               alt="Compact daypack in city environment"
+               loading="lazy"
+               data-full="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg"
+               data-fname="bagbag-daypack-01.jpg" />
+          <figcaption class="gallery-item__caption">Urban Daypack</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download="bagbag-daypack-01.jpg" href="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg"></a>
+          </div>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg"
+               alt="Styled product shot of multiple handbags on shelf"
+               loading="lazy"
+               data-full="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg"
+               data-fname="bagbag-handbags-01.jpg" />
+          <figcaption class="gallery-item__caption">Handbag Collection</figcaption>
+          <div class="gallery-item__overlay" aria-hidden="true">
+            <button class="gallery-btn gallery-btn--view" aria-label="View image"></button>
+            <a class="gallery-btn gallery-btn--download" aria-label="Download image" download="bagbag-handbags-01.jpg" href="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg"></a>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Accessible modal / lightbox for image preview.
+         Uses own JS (gallery.js). Reuses modal.css for visuals; does not change product modal logic. -->
+    <div id="gallery-modal" class="gallery-modal" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+      <div class="gallery-modal__overlay" data-action="close"></div>
+      <div class="gallery-modal__panel" role="document" aria-labelledby="gallery-modal-title">
+        <button class="gallery-modal__close" aria-label="Close (Esc)" data-action="close">&times;</button>
+        <img class="gallery-modal__img" alt="" src="" />
+        <div class="gallery-modal__actions">
+          <a class="gallery-modal__download btn" download href="#" id="gallery-download">Download</a>
+        </div>
+        <p id="gallery-modal-title" class="visually-hidden">Image preview</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Reuse global scripts; gallery.js handles lightbox behavior and download link updates.
+       modal.js is kept for product-modal elsewhere and is not duplicated here. -->
+  <script src="script.js" defer></script>
+  <script src="gallery.js" defer></script>
+</body>
+</html>

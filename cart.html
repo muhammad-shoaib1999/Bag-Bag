@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Your Shopping Cart — BagBag</title>
+	<link rel="stylesheet" href="styles.css" /> <!-- reuse global styles -->
+	<link rel="stylesheet" href="cart.css" />
+</head>
+<body>
+	<header class="site-header" role="banner">
+		<nav class="navbar" role="navigation" aria-label="Main Navigation" id="main-nav">
+			<div class="nav-inner">
+				<a href="#" class="brand" aria-label="BagBag home">BagBag</a>
+
+				<button class="hamburger" id="mobile-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="hamburger-box">
+						<span class="hamburger-inner"></span>
+					</span>
+				</button>
+
+				<ul class="nav-links" id="primary-menu">
+					<li><a href="index.html" class="nav-link">Home</a></li>
+					<li><a href="men.html" class="nav-link">Men</a></li>
+					<li><a href="women.html" class="nav-link">Women</a></li>
+					<li class="has-dropdown">
+						<button class="drop-toggle" id="categories-toggle" aria-haspopup="true" aria-controls="categories-menu" aria-expanded="false">Categories</button>
+						<ul class="dropdown-menu" id="categories-menu" role="menu" aria-label="Categories">
+							<li role="none"><a role="menuitem" href="bags.html" class="dropdown-link">Bags</a></li>
+							<li role="none"><a role="menuitem" href="sling-bags.html" class="dropdown-link">Sling Bags</a></li>
+							<li role="none"><a role="menuitem" href="backpacks.html" class="dropdown-link">Backpacks</a></li>
+						</ul>
+					</li>
+					<!-- <li><a href="#" class="nav-link">Brands</a></li> -->
+					<li><a href="gallery.html" class="nav-link">Gallery</a></li>
+					<li><a href="contact.html" class="nav-link">Contact Us</a></li>
+
+					<!-- Added: Cart icon and Auth control in navigation.
+					     WHY: provide global access to cart and login/logout. Kept as additional <li> entries to avoid refactoring nav layout. -->
+					<li class="nav-controls">
+						<a href="cart.html" class="nav-link nav-cart" aria-label="View cart">
+							<span class="nav-cart__icon" aria-hidden="true">🛒</span>
+							<!-- badge updated by add-to-cart.js -->
+							<span id="nav-cart-badge" class="nav-cart__badge" aria-hidden="true" style="display:none">0</span>
+						</a>
+					</li>
+					<li class="nav-controls">
+						<!-- This button text is updated dynamically by add-to-cart.js (Sign In / Logout) -->
+						<button id="nav-auth" class="nav-link nav-btn" type="button" >Sign In</button>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+	<main id="cart-main">
+		<!-- Hero below navigation: clear heading + subheading -->
+		<section class="cart-hero" aria-labelledby="cart-hero-heading">
+			<div class="cart-hero__content">
+				<h1 id="cart-hero-heading">Your Shopping Cart</h1>
+				<p class="cart-hero__subtitle">Review items before checkout — update quantities or remove items.</p>
+			</div>
+		</section>
+
+		<section class="cart-panel" aria-labelledby="cart-section-heading">
+			<h2 id="cart-section-heading" class="visually-hidden">Cart details</h2>
+
+			<!-- Layout: items list + summary -->
+			<div class="cart-panel__inner">
+				<aside class="cart-items" aria-label="Cart items" id="cart-items" tabindex="-1">
+					<!-- Items rendered dynamically by cart.js -->
+					<ul class="cart-items__list" id="cart-items-list"></ul>
+
+					<!-- Empty state -->
+					<div class="cart-empty" id="cart-empty" hidden>
+						<p class="cart-empty__msg">Your cart is empty</p>
+						<a href="index.html" class="cart-btn cart-btn--primary">Start Shopping</a>
+					</div>
+				</aside>
+
+				<aside class="cart-summary" aria-labelledby="cart-summary-heading">
+					<h3 id="cart-summary-heading">Order Summary</h3>
+
+					<div class="cart-summary__line">
+						<span>Items</span>
+						<span id="cart-summary-items">0</span>
+					</div>
+
+					<div class="cart-summary__line">
+						<span>Subtotal</span>
+						<span id="cart-summary-subtotal">PKR 0</span>
+					</div>
+
+					<div class="cart-summary__line">
+						<span>Estimated delivery</span>
+						<span id="cart-summary-delivery">PKR 250</span>
+					</div>
+
+					<hr />
+
+					<div class="cart-summary__line cart-summary__line--total">
+						<span>Grand Total</span>
+						<span id="cart-summary-total">PKR 0</span>
+					</div>
+
+					<div class="cart-summary__actions">
+						<a href="index.html" class="cart-btn cart-btn--ghost">Continue Shopping</a>
+						<button id="cart-checkout" class="cart-btn cart-btn--primary">Proceed to Checkout</button>
+					</div>
+				</aside>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer" role="contentinfo">
+		<div class="site-footer__inner">
+			<p>&copy; <span id="year"></span> BagBag. All rights reserved.</p>
+		</div>
+	</footer>
+
+	<script src="cart.js" defer></script>
+	<!-- Added: shared add-to-cart handler loaded on cart page too — keeps behavior consistent for quick-add UI components. -->
+	<script src="add-to-cart.js" defer></script>
+	<script>document.addEventListener('DOMContentLoaded', function(){ var y=new Date().getFullYear(); var el=document.getElementById('year'); if(el) el.textContent=y; });</script>
+</body>
+</html>

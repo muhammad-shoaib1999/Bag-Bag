@@ -1,0 +1,204 @@
+/* Mobile-first rules for Bags category page.
+   Prefix: all new classes/IDs start with 'bags-' to avoid colliding with global rules.
+   Do not override global layout unless necessary; any override is commented. */
+
+/* Basic hero */
+.bags-hero {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.25rem;
+  background: #faf8f6;
+  color: #11181f;
+}
+.bags-hero__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.bags-hero__content {
+  text-align: left;
+}
+.bags-hero__title {
+  margin: 0.25rem 0;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.bags-hero__subtitle {
+  margin: 0.25rem 0 0.75rem;
+  color: #334;
+  font-size: 0.98rem;
+}
+
+.bp-hero__media{
+  width: 100%;
+}
+
+#bags-sort{
+  padding: 0.5rem;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.bp-hero{
+  flex-direction: column;
+}
+.bp-controls__inner{
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+.bp-controls__filters{
+  display: flex;
+  gap: 0.5rem;
+}
+/* Controls */
+.bags-controls {
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+.bags-controls__inner {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.bags-filter, .bags-sort {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+/* Products grid (mobile-first)
+   1 column mobile, 2 columns tablet, 3-4 columns desktop */
+.bags-products__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+.product-card {
+  background: #fff;
+  border: 1px solid #ececec;
+  padding: 0.75rem;
+  border-radius: 8px;
+  transition: transform .15s ease, box-shadow .15s ease;
+  outline: none;
+}
+.product-card:focus,
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(17,24,31,0.08);
+}
+.product-card__img img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.product-card__name {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1rem;
+}
+.product-card__meta-line {
+  margin: 0;
+  color: #556;
+  font-size: 0.88rem;
+}
+.product-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.price {
+  font-weight: 600;
+  color: #0b3d91;
+}
+
+/* Benefits */
+.bags-benefits {
+  padding: 1rem;
+  background: #f9fafb;
+}
+.bags-benefits__grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+.benefit-card {
+  background: #fff;
+  padding: 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  text-align: left;
+}
+.benefit-card__icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.35rem;
+}
+
+/* CTA */
+.bags-cta {
+  padding: 1rem;
+  text-align: center;
+  background: linear-gradient(180deg,#fff 0%,#fcfcfd 100%);
+  border-top: 1px solid #eee;
+}
+.bags-cta .btn { margin: 0.35rem; }
+
+/* Accessibility utility */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px,1px,1px,1px);
+  white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+/* Medium screens (tablet): 2 columns for products, grid adjustments */
+@media (min-width: 640px) {
+  .bags-products__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .product-card__img img { height: 200px; }
+  .bags-controls__inner { gap: 1rem; }
+  .bags-benefits__grid { grid-template-columns: repeat(2,1fr); }
+
+  .bp-hero__media{
+  width: 60%;
+}
+
+.bp-hero{
+  flex-direction: row;
+}
+}
+
+/* Desktop: 3-4 columns depending on width */
+@media (min-width: 1024px) {
+  /* 3 columns desktop */
+  .bags-products__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+  .product-card__img img { height: 180px; }
+  /* show four columns on very wide screens */
+  @media (min-width: 1400px) {
+    .bags-products__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .bags-benefits__grid { grid-template-columns: repeat(4,1fr); }
+}
+
+/* Minor compatibility: do not override global .btn styles; only tweak when necessary.
+   Keep colors neutral and professional to match existing site design. */

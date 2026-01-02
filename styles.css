@@ -1,0 +1,599 @@
+/* Variables & base */
+:root {
+  --bg: #0f1720; /* deep charcoal */
+  --panel: #111827;
+  --text: #ffffff;
+  --muted: #9aa3af;
+  --accent: #c9846b; /* warm rose-gold */
+  --focus: 3px solid rgba(201, 132, 107, 0.25);
+  --transition: 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  --nav-height: 64px;
+  --max-mobile-menu-height: 420px;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f7f7f7 0%, #fff 100%);
+  /* color: var(--text); */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header / Navbar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  backdrop-filter: saturate(120%) blur(6px);
+}
+.navbar {
+  background: linear-gradient(180deg, var(--panel), rgba(15, 23, 32, 0.9));
+  box-shadow: 0 4px 18px rgba(2, 6, 23, 0.38);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  height: var(--nav-height);
+}
+
+/* Brand */
+.brand {
+  color: white;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.brand::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-left: 10px;
+  box-shadow: 0 0 0 4px rgba(201, 132, 107, 0.06);
+}
+
+.nav-btn {
+  background-color: #c9846b !important;
+}
+
+/* Nav links (desktop) */
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.nav-link,
+.drop-toggle {
+  color: white;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.nav-link:hover,
+.drop-toggle:hover {
+  color: var(--panel);
+  background: var(--accent);
+  transition: var(--transition);
+}
+.nav-link:focus,
+.drop-toggle:focus {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 6px;
+}
+
+/* Dropdown */
+.has-dropdown {
+  position: relative;
+}
+.dropdown-menu {
+  position: absolute;
+  top: calc(var(--nav-height) + 6px);
+  left: 0;
+  background: #fff;
+  color: #111827;
+  border-radius: 8px;
+  padding: 8px 6px;
+  min-width: 200px;
+  box-shadow: 0 12px 30px rgba(6, 10, 15, 0.12);
+  opacity: 0;
+  transform-origin: top left;
+  transform: translateY(-8px) scale(0.98);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  z-index: 40;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.has-dropdown .dropdown-link {
+  display: block;
+  padding: 8px 12px;
+  color: var(--panel);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.has-dropdown .dropdown-link:hover {
+  background: rgba(201, 132, 107, 0.08);
+  color: var(--accent);
+}
+.has-dropdown.open .dropdown-menu,
+.has-dropdown:hover .dropdown-menu,
+.has-dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Ensure the toggle has clear focus-visible state */
+.drop-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 6px;
+}
+
+/* Hamburger (mobile) */
+.hamburger {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.hamburger:focus {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.hamburger-box {
+  display: inline-block;
+  width: 28px;
+  height: 18px;
+  position: relative;
+}
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after {
+  width: 28px;
+  height: 3px;
+  background: white;
+  display: block;
+  border-radius: 3px;
+  position: absolute;
+  left: 0;
+  transition: var(--transition);
+}
+.hamburger-inner {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.hamburger-inner::before {
+  content: "";
+  top: -9px;
+}
+.hamburger-inner::after {
+  content: "";
+  top: 9px;
+}
+
+/* Mobile menu styles */
+@media (max-width: 880px) {
+  .nav-inner {
+    padding: 10px 14px;
+  }
+  .nav-links {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, var(--panel), rgba(15, 23, 32, 0.98));
+    flex-direction: column;
+    gap: 0;
+    /* padding: 10px; */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition), padding var(--transition);
+    border-radius: 0;
+  }
+  .nav-links.open {
+    max-height: 800px;
+    padding: 12px 8px;
+  }
+   .nav-links.open li{
+    margin: 20px 0;
+   }
+  .nav-link,
+  .drop-toggle {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    
+  }
+  .has-dropdown .dropdown-menu {
+    position: relative;
+    top: 0;
+    left: 0;
+    background: white;
+    color: var(--text);
+    box-shadow: none;
+    padding: 0;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    display: none;
+  }
+
+ 
+  .has-dropdown.open .dropdown-menu {
+    display: block;
+    padding-left: 8px;
+    margin-left: 8px;
+  }
+  .dropdown-link {
+    color: var(--muted);
+    padding: 10px 14px;
+    border-radius: 6px;
+  }
+  .dropdown-link:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+  }
+  .hamburger {
+    display: inline-flex;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+  /* animate hamburger to X when open */
+  .hamburger.open .hamburger-inner {
+    background: transparent;
+  }
+  .hamburger.open .hamburger-inner::before {
+    transform: translateY(9px) rotate(45deg);
+  }
+  .hamburger.open .hamburger-inner::after {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+}
+
+/* Desktop dropdown hover accessible via keyboard: show on .open */
+@media (min-width: 881px) {
+  .has-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .has-dropdown {
+    padding-right: 6px;
+  } /* tiny spacing to reduce accidental close */
+  .dropdown-menu {
+    min-width: 220px;
+  }
+}
+
+/* Focus-visible improvements */
+a:focus,
+button:focus {
+  outline: none;
+}
+:focus-visible {
+  box-shadow: var(--focus);
+  border-radius: 6px;
+}
+
+/* Small utility */
+.hero {
+  padding: 56px 18px;
+  color: var(--panel);
+  background: linear-gradient(180deg, #fff, #f7f7f7);
+  text-align: center;
+}
+
+/* ===========================
+   Home page styles (mobile-first)
+   Namespaced classes to avoid conflicts
+   =========================== */
+
+/* Utility buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+.btn--primary {
+  background: var(--accent);
+  color: #111827;
+  border: none;
+  cursor: pointer;
+ 
+}
+.btn--outline {
+  border: 1px solid rgba(17, 24, 31, 0.06);
+  color: black;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.btn--secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+/* HERO enhanced: full width, background placeholder */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), transparent);
+  padding: 36px 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.03);
+}
+.home-hero__bg {
+  height: 220px;
+  background-image: linear-gradient(
+    135deg,
+    rgba(201, 132, 107, 0.12),
+    rgba(17, 24, 39, 0.06)
+  );
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+/* hero inner content stacked on mobile */
+.home-hero__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+.home-hero__title {
+  font-size: 1.5rem;
+  color: var(--panel);
+  margin: 6px 0;
+}
+.home-hero__tagline {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.shop-now {
+  display: inline-block;
+}
+
+/* Featured categories: flexible grid */
+.featured-cats {
+  padding: 28px 18px;
+}
+.featured-cats__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+/* card styles */
+.cat-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  padding: 14px;
+  border-radius: 10px;
+  text-align: left;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.cat-card__media {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+.cat-card__title {
+  color: var(--panel);
+  margin: 4px 0;
+}
+.cat-card__desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+/* hover effect */
+.cat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(2, 6, 23, 0.06);
+}
+
+/* Collections layout */
+.collection {
+  padding: 24px 18px;
+}
+.section-title {
+  color: var(--panel);
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+}
+.collection__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 80px;
+}
+/* product card */
+.product-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.product-card__img {
+  background: linear-gradient(90deg, #f3f4f6, #fff);
+  /* height: 240px; */
+  width: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+.product-card__name {
+  font-weight: 600;
+}
+.product-card__meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+}
+.price {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Brands: horizontal scroll on mobile, grid on larger screens */
+.brands {
+  padding: 20px 18px;
+}
+.brands__list {
+  display: flex;
+  gap: 12px;
+  overflow: auto;
+  padding-bottom: 6px;
+}
+.brand-logo {
+  min-width: 110px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Facilities grid */
+.facilities {
+  padding: 24px 18px;
+}
+.facilities__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.facility-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+}
+.facility-card__icon {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+/* Gallery preview: responsive grid */
+.gallery {
+  padding: 20px 18px;
+}
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.gallery__item img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 260ms ease;
+}
+/* hover zoom effect on gallery images */
+.gallery__item img:hover {
+  transform: scale(1.04);
+}
+
+/* Download catalog */
+.download-catalog {
+  padding: 22px 18px;
+  text-align: center;
+}
+.download-catalog__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* ===========================
+   Media queries: tablet & desktop
+   - increase columns and spacing on larger screens
+   =========================== */
+@media (min-width: 640px) {
+  .home-hero__bg {
+    height: 320px;
+  }
+  .featured-cats__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .collection__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .gallery__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .facilities__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .brands__list {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1100px) {
+  .home-hero__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .home-hero__title {
+    font-size: 2rem;
+  }
+  .home-hero__bg {
+    height: 420px;
+  }
+  .featured-cats {
+    padding: 40px 24px;
+  }
+}

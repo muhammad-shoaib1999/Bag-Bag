@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>BagBag — Bags</title>
+	<link rel="stylesheet" href="styles.css" />
+	<link rel="stylesheet" href="bags.css" />
+	<link rel="stylesheet" href="modal.css" />
+	<link rel="stylesheet" href="ui-enhancements.css" />
+</head>
+<body>
+	<header class="site-header" role="banner">
+		<nav class="navbar" role="navigation" aria-label="Main Navigation" id="main-nav">
+			<div class="nav-inner">
+				<a href="#" class="brand" aria-label="BagBag home">BagBag</a>
+
+				<button class="hamburger" id="mobile-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="hamburger-box">
+						<span class="hamburger-inner"></span>
+					</span>
+				</button>
+
+				<ul class="nav-links" id="primary-menu">
+					<li><a href="index.html" class="nav-link">Home</a></li>
+					<li><a href="men.html" class="nav-link">Men</a></li>
+					<li><a href="women.html" class="nav-link">Women</a></li>
+					<li class="has-dropdown">
+						<button class="drop-toggle" id="categories-toggle" aria-haspopup="true" aria-controls="categories-menu" aria-expanded="false">Categories</button>
+						<ul class="dropdown-menu" id="categories-menu" role="menu" aria-label="Categories">
+							<li role="none"><a role="menuitem" href="bags.html" class="dropdown-link">Bags</a></li>
+							<li role="none"><a role="menuitem" href="sling-bags.html" class="dropdown-link">Sling Bags</a></li>
+							<li role="none"><a role="menuitem" href="backpacks.html" class="dropdown-link">Backpacks</a></li>
+						</ul>
+					</li>
+					<!-- <li><a href="#" class="nav-link">Brands</a></li> -->
+					<li><a href="gallery.html" class="nav-link">Gallery</a></li>
+					<li><a href="contact.html" class="nav-link">Contact Us</a></li>
+
+					<!-- Added: Cart icon and Auth control in navigation.
+					     WHY: provide global access to cart and login/logout. Kept as additional <li> entries to avoid refactoring nav layout. -->
+					<li class="nav-controls">
+						<a href="cart.html" class="nav-link nav-cart" aria-label="View cart">
+							<span class="nav-cart__icon" aria-hidden="true">🛒</span>
+							<!-- badge updated by add-to-cart.js -->
+							<span id="nav-cart-badge" class="nav-cart__badge" aria-hidden="true" style="display:none">0</span>
+						</a>
+					</li>
+					<li class="nav-controls">
+						<!-- This button text is updated dynamically by add-to-cart.js (Sign In / Logout) -->
+						<button id="nav-auth" class="nav-link nav-btn" type="button" >Sign In</button>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+	<main class="bp-page" id="bags-page">
+		<!-- CHANGED: Replaced original simple hero/layout with the same mobile-first hero & controls used on backpacks.html for consistent layout -->
+		<section class="bp-hero" aria-label="Bags Collection hero">
+			<div class="bp-hero__media" aria-hidden="true">
+				<!-- <picture>
+					<source media="(min-width:1024px)" srcset="https://images.unsplash.com/photo-1520975912778-ecf3f61a6a22?q=80&w=1800&auto=format&fit=crop">
+					<source media="(min-width:640px)" srcset="https://images.unsplash.com/photo-1520975912778-ecf3f61a6a22?q=80&w=1200&auto=format&fit=crop">
+					<img src="images/bag_cat.jpg" alt="Selection of fashion bags on display" />
+				</picture> -->
+				<img src="images/bag_cat.jpg" width="100%" alt="Selection of fashion bags on display" />
+			</div>
+			<div class="bp-hero__content">
+				<h1 class="bp-hero__title">Bags Collection</h1>
+				<p class="bp-hero__subtitle">Curated bags for work, travel and everyday life — refined finishes and practical pockets.</p>
+				<a class="btn btn--primary" href="#bags-controls">Shop Bags</a>
+			</div>
+		</section>
+
+		<!-- CHANGED: Add filters & sort area to match other category pages -->
+		<section id="bags-controls" class="bp-controls" aria-label="Filter and sort bags">
+			<div class="bp-controls__inner">
+				<form class="bp-controls__filters" aria-label="Filters">
+					<fieldset class="bp-filter-group" aria-label="Category filter">
+						<legend>Category</legend>
+						<select id="bags-filter-category" class="bp-filter" name="category" aria-label="Filter by category">
+							<option value="all">All</option>
+							<option value="satchel">Satchel</option>
+							<option value="weekender">Weekender</option>
+							<option value="sling">Sling</option>
+						</select>
+					</fieldset>
+
+					<fieldset class="bp-filter-group" aria-label="Material filter">
+						<legend>Material</legend>
+						<select id="bags-filter-material" class="bp-filter" name="material" aria-label="Filter by material">
+							<option value="all">All</option>
+							<option value="leather">Leather</option>
+							<option value="canvas">Canvas</option>
+							<option value="nylon">Nylon</option>
+						</select>
+					</fieldset>
+				</form>
+
+				<div class="bp-controls__sort" aria-label="Sort products">
+					<label for="bags-sort" class="visually-hidden">Sort</label>
+					<select id="bags-sort" class="bp-sort" aria-label="Sort bags by">
+						<option value="featured">Featured</option>
+						<option value="price-asc">Price: Low to High</option>
+						<option value="price-desc">Price: High to Low</option>
+					</select>
+				</div>
+			</div>
+		</section>
+
+		<!-- CHANGED: Replace the old simple products grid with product-card grid matching backpacks.html.
+		     WHY: reuse same DOM structure, data-* attributes and Add to Cart buttons so add-to-cart.js and modal.js work consistently. -->
+		<section class="bp-products" aria-label="Bags products">
+			<h2 class="visually-hidden">Bags</h2>
+			<div class="bp-products__grid" id="bags-products-grid">
+
+				<article class="product-card bp-product" tabindex="0"
+					data-id="BAG001"
+					data-name="Classic Satchel"
+					data-price="8900"
+					data-brand="Heritage"
+					data-type="Satchel"
+					data-material="Leather"
+					data-image="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg"
+					data-description="Timeless satchel with structured body and adjustable strap.">
+					<div class="product-card__img">
+						<img src="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg" alt="Classic Satchel" />
+					</div>
+					<h4 class="product-card__name">Classic Satchel</h4>
+					<p class="product-card__meta-line">Brand: Heritage • Material: Leather</p>
+					<div class="product-card__meta">
+						<span class="price">PKR 8,900</span>
+						<a class="btn btn--outline" href="#" role="button" data-id="BAG001" data-name="Classic Satchel" data-price="8900" data-image="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'><rect width='100%' height='100%' fill='%23fdf0ea'/><text x='50%' y='50%' font-size='20' text-anchor='middle' fill='%23333'>Classic Satchel</text></svg>">View Details</a>
+
+						<!-- ADDED: Add to Cart to match other category pages -->
+						<button
+							class="btn btn--primary add-to-cart"
+							data-add-to-cart
+							data-product-id="BAG001"
+							data-product-name="Classic Satchel"
+							data-product-category="Bags"
+							data-product-price="8900"
+							data-product-image="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg"
+							aria-label="Add Classic Satchel to cart"
+						>Add to Cart</button>
+					</div>
+				</article>
+
+				<article class="product-card bp-product" tabindex="0"
+					data-id="BAG002"
+					data-name="Weekender Bag"
+					data-price="12300"
+					data-brand="Voyageur"
+					data-type="Weekender"
+					data-material="Canvas"
+					data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR60ubBnJmx4dtrzYCP2XIPsI4b32I9oCZmig&s"
+					data-description="Spacious weekender with reinforced handles.">
+					<div class="product-card__img">
+						<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR60ubBnJmx4dtrzYCP2XIPsI4b32I9oCZmig&s" alt="Weekender Bag" />
+					</div>
+					<h4 class="product-card__name">Weekender Bag</h4>
+					<p class="product-card__meta-line">Brand: Voyageur • Material: Canvas</p>
+					<div class="product-card__meta">
+						<span class="price">PKR 12,300</span>
+						<a class="btn btn--outline" href="#" role="button" data-id="BAG002" data-name="Weekender Bag" data-price="12300" data-image="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'><rect width='100%' height='100%' fill='%23fff7f3'/><text x='50%' y='50%' font-size='20' text-anchor='middle' fill='%23333'>Weekender Bag</text></svg>">View Details</a>
+						<button
+							class="btn btn--primary add-to-cart"
+							data-add-to-cart
+							data-product-id="BAG002"
+							data-product-name="Weekender Bag"
+							data-product-category="Bags"
+							data-product-price="12300"
+							data-product-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR60ubBnJmx4dtrzYCP2XIPsI4b32I9oCZmig&s"
+							aria-label="Add Weekender Bag to cart"
+						>Add to Cart</button>
+					</div>
+				</article>
+
+				<article class="product-card bp-product" tabindex="0"
+					data-id="BAG003"
+					data-name="Everyday Sling"
+					data-price="4450"
+					data-brand="Urban"
+					data-type="Sling"
+					data-material="Nylon"
+					data-image="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg"
+					data-description="Compact sling for daily essentials.">
+					<div class="product-card__img">
+						<img src="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg" alt="Everyday Sling" />
+					</div>
+					<h4 class="product-card__name">Everyday Sling</h4>
+					<p class="product-card__meta-line">Brand: Urban • Material: Nylon</p>
+					<div class="product-card__meta">
+						<span class="price">PKR 4,450</span>
+						<a class="btn btn--outline" href="#" role="button" data-id="BAG003" data-name="Everyday Sling" data-price="4450" data-image="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'><rect width='100%' height='100%' fill='%23eef7fb'/><text x='50%' y='50%' font-size='20' text-anchor='middle' fill='%23333'>Everyday Sling</text></svg>">View Details</a>
+						<button
+							class="btn btn--primary add-to-cart"
+							data-add-to-cart
+							data-product-id="BAG003"
+							data-product-name="Everyday Sling"
+							data-product-category="Bags"
+							data-product-price="4450"
+							data-product-image="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg"
+							aria-label="Add Everyday Sling to cart"
+						>Add to Cart</button>
+					</div>
+				</article>
+
+			</div>
+		</section>
+
+		<!-- ...existing benefits / CTA content (kept or add as needed) ... -->
+	</main>
+
+	<!-- reuse modal and site scripts (no duplication) -->
+	<script src="modal.js" defer></script>
+	<script src="script.js" defer></script>
+	<script src="bags.js" defer></script>
+	<!-- CHANGED: ensure shared add-to-cart handler is loaded so Add to Cart works identically to backpacks page -->
+	<script src="add-to-cart.js" defer></script>
+</body>
+</html>

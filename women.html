@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BagBag — Women’s Collection</title>
+    <!-- Keep global site styles for visual consistency -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="women.css" />
+  <!-- reuse shared modal styles -->
+  <link rel="stylesheet" href="modal.css" />
+  <!-- ADDED: visual polish and layout improvements (mobile-first) -->
+  <link rel="stylesheet" href="ui-enhancements.css" />
+</head>
+<body>
+	<header class="site-header" role="banner">
+		<nav class="navbar" role="navigation" aria-label="Main Navigation" id="main-nav">
+			<div class="nav-inner">
+				<a href="#" class="brand" aria-label="BagBag home">BagBag</a>
+
+				<button class="hamburger" id="mobile-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="hamburger-box">
+						<span class="hamburger-inner"></span>
+					</span>
+				</button>
+
+				<ul class="nav-links" id="primary-menu">
+					<li><a href="index.html" class="nav-link">Home</a></li>
+					<li><a href="men.html" class="nav-link">Men</a></li>
+					<li><a href="women.html" class="nav-link">Women</a></li>
+					<li class="has-dropdown">
+						<button class="drop-toggle" id="categories-toggle" aria-haspopup="true" aria-controls="categories-menu" aria-expanded="false">Categories</button>
+						<ul class="dropdown-menu" id="categories-menu" role="menu" aria-label="Categories">
+							<li role="none"><a role="menuitem" href="bags.html" class="dropdown-link">Bags</a></li>
+							<li role="none"><a role="menuitem" href="sling-bags.html" class="dropdown-link">Sling Bags</a></li>
+							<li role="none"><a role="menuitem" href="backpacks.html" class="dropdown-link">Backpacks</a></li>
+						</ul>
+					</li>
+					<!-- <li><a href="#" class="nav-link">Brands</a></li> -->
+					<li><a href="gallery.html" class="nav-link">Gallery</a></li>
+					<li><a href="contact.html" class="nav-link">Contact Us</a></li>
+
+					<!-- Added: Cart icon and Auth control in navigation.
+					     WHY: provide global access to cart and login/logout. Kept as additional <li> entries to avoid refactoring nav layout. -->
+					<li class="nav-controls">
+						<a href="cart.html" class="nav-link nav-cart" aria-label="View cart">
+							<span class="nav-cart__icon" aria-hidden="true">🛒</span>
+							<!-- badge updated by add-to-cart.js -->
+							<span id="nav-cart-badge" class="nav-cart__badge" aria-hidden="true" style="display:none">0</span>
+						</a>
+					</li>
+					<li class="nav-controls">
+						<!-- This button text is updated dynamically by add-to-cart.js (Sign In / Logout) -->
+						<button id="nav-auth" class="nav-link nav-btn" type="button" >Sign In</button>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+  <main>
+    <!-- WOMEN BANNER / HERO (text overlay on decorative image) -->
+    <section class="women-banner" aria-labelledby="women-banner-title">
+      <div class="women-banner__bg" role="img" aria-hidden="true">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 420'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23efe6e2'/><stop offset='1' stop-color='%23f9f4f2'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><text x='50%' y='55%' fill='%23182a2f' font-family='Arial' font-size='40' text-anchor='middle'>Women’s Bag Collection</text></svg>" alt="Handbags and totes background" />
+      </div>
+      <div class="women-banner__inner">
+        <h1 id="women-banner-title" class="women-banner__title">Women’s Bag Collection</h1>
+        <p class="women-banner__subtitle">Elegant silhouettes, practical compartments and refined finishes for work and weekend.</p>
+        <a class="women-cta-btn" href="#women-products">Browse Women’s Bags</a>
+      </div>
+    </section>
+
+    <!-- CATEGORY FILTERS (reuses approach/pattern from men.js) -->
+    <section class="women-filters" aria-label="Filter products">
+      <div class="women-filters__wrap" role="toolbar" aria-label="Category filters">
+        <button class="women-filter-btn" data-women-filter="all" aria-pressed="true">All</button>
+        <button class="women-filter-btn" data-women-filter="handbag" aria-pressed="false">Handbags</button>
+        <button class="women-filter-btn" data-women-filter="shoulder" aria-pressed="false">Shoulder Bags</button>
+        <button class="women-filter-btn" data-women-filter="tote" aria-pressed="false">Tote Bags</button>
+        <button class="women-filter-btn" data-women-filter="backpack" aria-pressed="false">Backpacks</button>
+      </div>
+    </section>
+
+    <!-- PRODUCTS GRID: each article includes data attributes used by modal.js -->
+    <section id="women-products" class="women-products" aria-label="Women products">
+      <h2 class="women-section-title">Selected Women’s Bags</h2>
+
+      <div class="women-products__grid" id="women-products-grid">
+        <!-- 1) Classic Leather Handbag -->
+        <article class="women-product" data-women-category="handbag" data-colors="Black,#c4a69f,Beige" data-product-id="wl-handbag-001" data-availability="In Stock" aria-labelledby="w1-title">
+          <img class="women-product__img" src="https://m.media-amazon.com/images/I/61GpT8+nFXL._AC_SL1000_.jpg" alt="Classic Leather Handbag by FemmeLuxe" />
+          <div class="women-product__body">
+            <h3 id="w1-title" class="women-product__name">Classic Leather Handbag</h3>
+            <ul class="women-product__meta">
+              <li><strong>Category:</strong> Handbag</li>
+              <li><strong>Material:</strong> Premium Leather</li>
+              <li><strong>Brand:</strong> FemmeLuxe</li>
+            </ul>
+            <div class="women-product__foot">
+              <span class="women-product__price">PKR 13,900</span>
+              <a class="btn btn--outline women-product__btn" href="#">View Details</a>
+              <!-- CHANGED: added Add to Cart button with data attributes so add-to-cart.js can add this product to localStorage.
+                   WHY: data-product-price uses numeric PKR value (13900) for accurate calculations; data-product-image uses the same src as the product image. -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="wl-handbag-001"
+                data-product-name="Classic Leather Handbag"
+                data-product-category="Handbag"
+                data-product-price="13900"
+                data-product-image="https://m.media-amazon.com/images/I/61GpT8+nFXL._AC_SL1000_.jpg"
+                aria-label="Add Classic Leather Handbag to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2) Slim Shoulder Bag -->
+        <article class="women-product" data-women-category="shoulder" data-colors="#8b5e3c,Blush,Black" data-product-id="wl-shoulder-002" data-availability="In Stock" aria-labelledby="w2-title">
+          <img class="women-product__img" src="https://sephani.pk/1717-large_default/yellow-mini-shoulder-bag-for-women.jpg" alt="Slim Shoulder Bag by Luma" />
+          <div class="women-product__body">
+            <h3 id="w2-title" class="women-product__name">Slim Shoulder Bag</h3>
+            <ul class="women-product__meta">
+              <li><strong>Category:</strong> Shoulder Bag</li>
+              <li><strong>Material:</strong> Vegan Leather</li>
+              <li><strong>Brand:</strong> Luma</li>
+            </ul>
+            <div class="women-product__foot">
+              <span class="women-product__price">PKR 7,450</span>
+              <a class="btn btn--outline women-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="wl-shoulder-002"
+                data-product-name="Slim Shoulder Bag"
+                data-product-category="Shoulder Bag"
+                data-product-price="7450"
+                data-product-image="https://sephani.pk/1717-large_default/yellow-mini-shoulder-bag-for-women.jpg"
+                aria-label="Add Slim Shoulder Bag to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3) Everyday Tote -->
+        <article class="women-product" data-women-category="tote" data-colors="Navy,#f2e6d8" data-product-id="wl-tote-003" data-availability="In Stock" aria-labelledby="w3-title">
+          <img class="women-product__img" src="https://img.drz.lazcdn.com/static/pk/p/debdf424d4e4d1f2b8a728416e2c0757.jpg_960x960q80.jpg_.webp" alt="Everyday Tote by CasaModa" />
+          <div class="women-product__body">
+            <h3 id="w3-title" class="women-product__name">Everyday Tote</h3>
+            <ul class="women-product__meta">
+              <li><strong>Category:</strong> Tote</li>
+              <li><strong>Material:</strong> Cotton Canvas</li>
+              <li><strong>Brand:</strong> CasaModa</li>
+            </ul>
+            <div class="women-product__foot">
+              <span class="women-product__price">PKR 5,300</span>
+              <a class="btn btn--outline women-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="wl-tote-003"
+                data-product-name="Everyday Tote"
+                data-product-category="Tote"
+                data-product-price="5300"
+                data-product-image="https://img.drz.lazcdn.com/static/pk/p/debdf424d4e4d1f2b8a728416e2c0757.jpg_960x960q80.jpg_.webp"
+                aria-label="Add Everyday Tote to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4) Mini Crossbody -->
+        <article class="women-product" data-women-category="handbag" data-colors="Pink,Beige,#222" data-product-id="wl-cross-004" data-availability="In Stock" aria-labelledby="w4-title">
+          <img class="women-product__img" src="https://pk.sapphireonline.pk/dw/image/v2/BKSB_PRD/on/demandware.static/-/Sites-sapphire-master-catalog/default/dw343184c0/images/Sept25/8thSept25/000000HB1702_2.JPG?sw=1000&sh=1200" alt="Mini Crossbody by Petite" />
+          <div class="women-product__body">
+            <h3 id="w4-title" class="women-product__name">Mini Crossbody</h3>
+            <ul class="women-product__meta">
+              <li><strong>Category:</strong> Handbag</li>
+              <li><strong>Material:</strong> Vegan Leather</li>
+              <li><strong>Brand:</strong> Petite</li>
+            </ul>
+            <div class="women-product__foot">
+              <span class="women-product__price">PKR 6,200</span>
+              <a class="btn btn--outline women-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="wl-cross-004"
+                data-product-name="Mini Crossbody"
+                data-product-category="Handbag"
+                data-product-price="6200"
+                data-product-image="https://pk.sapphireonline.pk/dw/image/v2/BKSB_PRD/on/demandware.static/-/Sites-sapphire-master-catalog/default/dw343184c0/images/Sept25/8thSept25/000000HB1702_2.JPG?sw=1000&sh=1200"
+                aria-label="Add Mini Crossbody to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5) Weekend Backpack (women) -->
+        <article class="women-product" data-women-category="backpack" data-colors="Olive,#dfe7e4" data-product-id="wl-back-005" data-availability="In Stock" aria-labelledby="w5-title">
+          <img class="women-product__img" src="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg" alt="Weekend Backpack by Voyageur" />
+          <div class="women-product__body">
+            <h3 id="w5-title" class="women-product__name">Weekend Backpack</h3>
+            <ul class="women-product__meta">
+              <li><strong>Category:</strong> Backpack</li>
+              <li><strong>Material:</strong> Canvas</li>
+              <li><strong>Brand:</strong> Voyageur</li>
+            </ul>
+            <div class="women-product__foot">
+              <span class="women-product__price">PKR 9,200</span>
+              <a class="btn btn--outline women-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="wl-back-005"
+                data-product-name="Weekend Backpack"
+                data-product-category="Backpack"
+                data-product-price="9200"
+                data-product-image="https://m.media-amazon.com/images/I/41UsNhMwtzL.jpg"
+                aria-label="Add Weekend Backpack to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6) Structured Work Tote -->
+        <article class="women-product" data-women-category="tote" data-colors="#2b2b2b,Chestnut" data-product-id="wl-work-006" data-availability="In Stock" aria-labelledby="w6-title">
+          <img class="women-product__img" src="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg" alt="Structured Work Tote by OfficeChic" />
+          <div class="women-product__body">
+            <h3 id="w6-title" class="women-product__name">Structured Work Tote</h3>
+            <ul class="women-product__meta">
+              <li><strong>Category:</strong> Tote</li>
+              <li><strong>Material:</strong> Premium Leather</li>
+              <li><strong>Brand:</strong> OfficeChic</li>
+            </ul>
+            <div class="women-product__foot">
+              <span class="women-product__price">PKR 15,400</span>
+              <a class="btn btn--outline women-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="wl-work-006"
+                data-product-name="Structured Work Tote"
+                data-product-category="Tote"
+                data-product-price="15400"
+                data-product-image="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg"
+                aria-label="Add Structured Work Tote to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7) Convertible Shoulder-Backpack -->
+        <article class="women-product" data-women-category="backpack" data-colors="Tan,#2f2f2f" data-product-id="wl-conv-007" data-availability="In Stock" aria-labelledby="w7-title">
+          <img class="women-product__img" src="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg" alt="Convertible Shoulder-Backpack by FlexiWear" />
+          <div class="women-product__body">
+            <h3 id="w7-title" class="women-product__name">Convertible Shoulder-Backpack</h3>
+            <ul class="women-product__meta">
+              <li><strong>Category:</strong> Backpack</li>
+              <li><strong>Material:</strong> Nylon & Leather Trim</li>
+              <li><strong>Brand:</strong> FlexiWear</li>
+            </ul>
+            <div class="women-product__foot">
+              <span class="women-product__price">PKR 11,750</span>
+              <a class="btn btn--outline women-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="wl-conv-007"
+                data-product-name="Convertible Shoulder-Backpack"
+                data-product-category="Backpack"
+                data-product-price="11750"
+                data-product-image="https://khushiyan.pk/wp-content/uploads/2021/02/stylish-ladies-bag-500x500-1.jpg"
+                aria-label="Add Convertible Shoulder-Backpack to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8) Evening Clutch -->
+        <article class="women-product" data-women-category="handbag" data-colors="Gold,Black" data-product-id="wl-clutch-008" data-availability="In Stock" aria-labelledby="w8-title">
+          <img class="women-product__img" src="https://stylo.pk/cdn/shop/files/P3626618_2_6d3f76e5-19f8-4f03-b211-b18230ec1d16.jpg?v=1756920902" alt="Evening Clutch by Gala" />
+          <div class="women-product__body">
+            <h3 id="w8-title" class="women-product__name">Evening Clutch</h3>
+            <ul class="women-product__meta">
+              <li><strong>Category:</strong> Handbag</li>
+              <li><strong>Material:</strong> Satin & Embellishments</li>
+              <li><strong>Brand:</strong> Gala</li>
+            </ul>
+            <div class="women-product__foot">
+              <span class="women-product__price">PKR 6,950</span>
+              <a class="btn btn--outline women-product__btn" href="#">View Details</a>
+              <!-- CHANGED -->
+              <button
+                class="btn btn--primary add-to-cart"
+                data-add-to-cart
+                data-product-id="wl-clutch-008"
+                data-product-name="Evening Clutch"
+                data-product-category="Handbag"
+                data-product-price="6950"
+                data-product-image="https://stylo.pk/cdn/shop/files/P3626618_2_6d3f76e5-19f8-4f03-b211-b18230ec1d16.jpg?v=1756920902"
+                aria-label="Add Evening Clutch to cart"
+              >Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- STYLE & FASHION HIGHLIGHTS -->
+    <section class="women-highlights" aria-label="Style highlights">
+      <h2 class="women-section-title">Style & Comfort Highlights</h2>
+      <div class="women-highlights__grid">
+        <article class="women-highlight">
+          <div class="women-highlight__icon">✨</div>
+          <h3>Elegant Design</h3>
+          <p>Timeless silhouettes and refined hardware for a polished look.</p>
+        </article>
+        <article class="women-highlight">
+          <div class="women-highlight__icon">🪶</div>
+          <h3>Everyday Comfort</h3>
+          <p>Lightweight construction with supportive straps for all-day wear.</p>
+        </article>
+        <article class="women-highlight">
+          <div class="women-highlight__icon">🔧</div>
+          <h3>Premium Finish</h3>
+          <p>Quality linings, reinforced stitching and durable hardware.</p>
+        </article>
+        <article class="women-highlight">
+          <div class="women-highlight__icon">🏙️</div>
+          <h3>Work & Casual Ready</h3>
+          <p>Versatile pieces that move seamlessly between office and weekend.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CALL-TO-ACTION -->
+    <section class="women-cta" aria-label="Call to action">
+      <h2 class="women-cta__title">Complete Your Look with the Perfect Bag</h2>
+      <a href="index.html#brands" class="women-cta__btn">Explore Brands</a>
+    </section>
+  </main>
+
+  <!-- load shared modal logic so View Details works (modal.js attaches to .btn--outline) -->
+  <script src="modal.js" defer></script>
+  <script src="women.js" defer></script>
+  <!-- CHANGED: load add-to-cart.js so Add to Cart buttons work on this page.
+       WHY: enabling shared handler avoids duplicating add-to-cart logic. -->
+  <script src="add-to-cart.js" defer></script>
+</body>
+</html>

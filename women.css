@@ -1,0 +1,83 @@
+/* Women page styles - mobile-first
+   - Prefix: women-
+   - Palette: soft rose, warm neutrals
+   - Minimal overrides of global styles: only button base classes used (commented)
+*/
+
+/* Color variables */
+:root{
+  --women-accent:#c4776a;
+  --women-muted:#8f8f92;
+  --women-bg:#fffaf8;
+  --women-card:#ffffff;
+  --women-radius:10px;
+  --women-gap:14px;
+}
+
+/* Base layout (does not override site-wide navbar) */
+body{background:#fff}
+main{max-width:1200px;margin:0 auto;padding:16px}
+
+/* Banner */
+.women-banner{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#fff,#fffaf8)}
+.women-banner__bg img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+.women-banner__inner{text-align:center}
+.women-banner__title{font-size:1.25rem;margin:6px 0;color:#111}
+.women-banner__subtitle{color:var(--women-muted);margin:0 0 12px;font-size:0.95rem}
+.women-cta-btn{display:inline-block;background:var(--women-accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+
+/* Filters: reuse structure from men.css (keeps accessibility and pattern) */
+.women-filters__wrap{display:flex;gap:10px;overflow:auto;padding:8px 0}
+.women-filter-btn{background:#fff;border:1px solid #eee;padding:10px 14px;border-radius:10px;min-width:90px;font-weight:600;cursor:pointer}
+.women-filter-btn[aria-pressed="true"], .women-filter-btn:hover{background:var(--women-accent);color:#fff;border-color:var(--women-accent)}
+.women-filter-btn:focus{outline:3px solid rgba(196,119,106,0.18);outline-offset:2px}
+
+/* Products grid */
+.women-products{margin-top:18px}
+.women-section-title{font-size:1.125rem;color:#111;margin:0 0 12px}
+.women-products__grid{display:grid;grid-template-columns:1fr;gap:var(--women-gap)}
+
+/* Product card */
+.women-product{background:var(--women-card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(6,10,15,0.04);transition:transform 220ms ease, box-shadow 220ms ease}
+.women-product:hover, .women-product:focus-within{transform:translateY(-6px);box-shadow:0 16px 36px rgba(6,10,15,0.08)}
+.women-product__img{width:100%;height:160px;object-fit:cover;display:block}
+.women-product__body{padding:12px;display:flex;flex-direction:column;gap:8px}
+.women-product__name{margin:0;font-size:1rem;color:#111}
+.women-product__meta{list-style:none;padding:0;margin:0;color:var(--women-muted);font-size:0.92rem;display:flex;flex-wrap:wrap;gap:8px}
+.women-product__foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.women-product__price{color:var(--women-accent);font-weight:800}
+.btn--outline.women-product__btn{border-color:#eee; padding:8px 10px; background:transparent}
+
+/* Highlights */
+.women-highlights{margin-top:22px}
+.women-highlights__grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.women-highlight{background:#fff;border-radius:10px;padding:12px;display:flex;gap:10px;align-items:flex-start}
+.women-highlight__icon{font-size:1.6rem}
+
+/* CTA */
+.women-cta{margin:28px 0;padding:18px;border-radius:10px;background:linear-gradient(90deg,#fff,#fffaf8);text-align:center}
+.women-cta__title{margin:0 0 12px;font-size:1.125rem}
+.women-cta__btn{display:inline-block;background:var(--women-accent);color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800}
+
+/* Responsive layout:
+   - mobile: 1 column
+   - tablet >=640px: 2 columns
+   - desktop >=980px: 3 columns
+   - wide >=1200px: 4 columns
+*/
+@media (min-width:640px){
+  main{padding:20px}
+  .women-products__grid{grid-template-columns:repeat(2,1fr)}
+  .women-highlights__grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (min-width:980px){
+  .women-products__grid{grid-template-columns:repeat(3,1fr)}
+  .women-banner{flex-direction:row;align-items:center;gap:20px}
+  .women-banner__inner{text-align:left}
+  .women-banner__bg img{height:260px}
+}
+
+@media (min-width:1200px){
+  .women-products__grid{grid-template-columns:repeat(4,1fr)}
+}

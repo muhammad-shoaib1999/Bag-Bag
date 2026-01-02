@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BagBag — Sling Bags Collection</title>
+
+  <!-- Keep global site styles for visual consistency -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Page-specific styles (prefix sling-) -->
+  <link rel="stylesheet" href="sling-bags.css" />
+  <!-- Reuse modal styles (do not duplicate modal implementation) -->
+  <link rel="stylesheet" href="modal.css" />
+</head>
+<body>
+	<header class="site-header" role="banner">
+		<nav class="navbar" role="navigation" aria-label="Main Navigation" id="main-nav">
+			<div class="nav-inner">
+				<a href="#" class="brand" aria-label="BagBag home">BagBag</a>
+
+				<button class="hamburger" id="mobile-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="hamburger-box">
+						<span class="hamburger-inner"></span>
+					</span>
+				</button>
+
+				<ul class="nav-links" id="primary-menu">
+					<li><a href="index.html" class="nav-link">Home</a></li>
+					<li><a href="men.html" class="nav-link">Men</a></li>
+					<li><a href="women.html" class="nav-link">Women</a></li>
+					<li class="has-dropdown">
+						<button class="drop-toggle" id="categories-toggle" aria-haspopup="true" aria-controls="categories-menu" aria-expanded="false">Categories</button>
+						<ul class="dropdown-menu" id="categories-menu" role="menu" aria-label="Categories">
+							<li role="none"><a role="menuitem" href="bags.html" class="dropdown-link">Bags</a></li>
+							<li role="none"><a role="menuitem" href="sling-bags.html" class="dropdown-link">Sling Bags</a></li>
+							<li role="none"><a role="menuitem" href="backpacks.html" class="dropdown-link">Backpacks</a></li>
+						</ul>
+					</li>
+					<!-- <li><a href="#" class="nav-link">Brands</a></li> -->
+					<li><a href="gallery.html" class="nav-link">Gallery</a></li>
+					<li><a href="contact.html" class="nav-link">Contact Us</a></li>
+
+					<!-- Added: Cart icon and Auth control in navigation.
+					     WHY: provide global access to cart and login/logout. Kept as additional <li> entries to avoid refactoring nav layout. -->
+					<li class="nav-controls">
+						<a href="cart.html" class="nav-link nav-cart" aria-label="View cart">
+							<span class="nav-cart__icon" aria-hidden="true">🛒</span>
+							<!-- badge updated by add-to-cart.js -->
+							<span id="nav-cart-badge" class="nav-cart__badge" aria-hidden="true" style="display:none">0</span>
+						</a>
+					</li>
+					<li class="nav-controls">
+						<!-- This button text is updated dynamically by add-to-cart.js (Sign In / Logout) -->
+						<button id="nav-auth" class="nav-link nav-btn" type="button" >Sign In</button>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+  <main class="sling-page" id="sling-page">
+    <!-- HERO / Banner: mobile-first. Strong contrast and readable text on images. -->
+    <section class="sling-hero" aria-label="Sling Bags Collection hero">
+      <div class="sling-hero__media" aria-hidden="true">
+        <!-- <picture>
+          <source media="(min-width:1024px)" srcset="https://images.unsplash.com/photo-1520975698893-2e0af3b9c9d6?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1">
+          <source media="(min-width:640px)" srcset="https://images.unsplash.com/photo-1520975698893-2e0af3b9c9d6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1">
+          <img src="https://images.unsplash.com/photo-1520975698893-2e0af3b9c9d6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="Collection of sling and crossbody bags on neutral background" />
+        </picture> -->
+        <img src="https://hltactical.com/cdn/shop/collections/sling-bags-highland-tactical.jpg?v=1681181481" alt="Collection of sling and crossbody bags on neutral background" />
+      </div>
+      <div class="sling-hero__content">
+        <h1 class="sling-hero__title">Sling Bags Collection</h1>
+        <p class="sling-hero__subtitle">Lightweight design, comfortable carry and easy access — ideal for daily life and travel.</p>
+        <a class="btn btn--primary" href="#sling-controls">Browse Sling Bags</a>
+      </div>
+    </section>
+
+    <!-- FILTER & SORT CONTROLS -->
+    <section id="sling-controls" class="sling-controls" aria-label="Filter and sort sling bags">
+      <div class="sling-controls__inner">
+        <form class="sling-controls__filters" aria-label="Filters">
+          <fieldset class="sling-filter-group" aria-label="Gender filter">
+            <legend>Gender</legend>
+            <select id="sling-filter-gender" class="sling-filter" name="gender" aria-label="Filter by gender">
+              <option value="all">All</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+              <option value="Unisex">Unisex</option>
+            </select>
+          </fieldset>
+
+          <fieldset class="sling-filter-group" aria-label="Style filter">
+            <legend>Style</legend>
+            <select id="sling-filter-style" class="sling-filter" name="style" aria-label="Filter by style">
+              <option value="all">All</option>
+              <option value="Casual">Casual</option>
+              <option value="Travel">Travel</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Office">Office</option>
+            </select>
+          </fieldset>
+        </form>
+
+        <div class="sling-controls__sort" aria-label="Sort products">
+          <label for="sling-sort" class="visually-hidden">Sort</label>
+          <select id="sling-sort" class="sling-sort" aria-label="Sort sling bags by">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS GRID -->
+    <section class="sling-products" aria-label="Sling bag products">
+      <h2 class="visually-hidden">Sling Bags</h2>
+      <div class="sling-products__grid" id="sling-products-grid">
+        <!-- Product cards reuse .product-card for modal/cart compatibility and add sling- prefix. -->
+        <article class="product-card sling-product" tabindex="0"
+          data-id="SLG001"
+          data-name="Echo Crossbody Mini"
+          data-price="3999"
+          data-brand="Echo"
+          data-type="Casual"
+          data-material="Polyurethane"
+          data-gender="Women"
+          data-image="https://i5.walmartimages.com/seo/Summer-Savings-Clearance-Suncoda-Sling-Bag-Women-Men-Crossbody-Sling-Backpack-Small-Sling-Bag-Multipurpose-Crossbody-Shoulder-Bag-Travel-Hiking-Backp_cbb718f5-7215-4218-b118-30ec029cca5e.7aa8fa25c22cdf1d56a37237aaf2108e.jpeg"
+          data-description="Compact crossbody with secure zip pockets and adjustable strap for errands and evenings.">
+          <div class="product-card__img">
+            <img src="https://i5.walmartimages.com/seo/Summer-Savings-Clearance-Suncoda-Sling-Bag-Women-Men-Crossbody-Sling-Backpack-Small-Sling-Bag-Multipurpose-Crossbody-Shoulder-Bag-Travel-Hiking-Backp_cbb718f5-7215-4218-b118-30ec029cca5e.7aa8fa25c22cdf1d56a37237aaf2108e.jpeg" alt="Echo Crossbody Mini — compact polyurethane crossbody" />
+          </div>
+          <h4 class="product-card__name">Echo Crossbody Mini</h4>
+          <p class="product-card__meta-line">Brand: Echo • Material: Polyurethane</p>
+          <p class="product-card__meta-line">Style: Casual • Gender: Women</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 3,999</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="SLG001"
+              data-name="Echo Crossbody Mini"
+              data-price="3999"
+              data-brand="Echo"
+              data-type="Casual"
+              data-material="Polyurethane"
+              data-gender="Women"
+              data-image="https://i5.walmartimages.com/seo/Summer-Savings-Clearance-Suncoda-Sling-Bag-Women-Men-Crossbody-Sling-Backpack-Small-Sling-Bag-Multipurpose-Crossbody-Shoulder-Bag-Travel-Hiking-Backp_cbb718f5-7215-4218-b118-30ec029cca5e.7aa8fa25c22cdf1d56a37237aaf2108e.jpeg"
+              data-description="Compact crossbody with secure zip pockets and adjustable strap for errands and evenings.">View Details</a>
+
+            <button class="btn btn--primary add-to-cart" type="button"
+              data-add-to-cart
+              data-product-id="SLG001"
+              data-product-name="Echo Crossbody Mini"
+              data-product-price="3999"
+              data-product-image="https://i5.walmartimages.com/seo/Summer-Savings-Clearance-Suncoda-Sling-Bag-Women-Men-Crossbody-Sling-Backpack-Small-Sling-Bag-Multipurpose-Crossbody-Shoulder-Bag-Travel-Hiking-Backp_cbb718f5-7215-4218-b118-30ec029cca5e.7aa8fa25c22cdf1d56a37237aaf2108e.jpeg">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="product-card sling-product" tabindex="0"
+          data-id="SLG002"
+          data-name="Transit Sling Pack"
+          data-price="7499"
+          data-brand="Transit"
+          data-type="Travel"
+          data-material="Ripstop Nylon"
+          data-gender="Unisex"
+          data-image="https://m.media-amazon.com/images/I/81c8rOlUzdL._AC_UY1000_.jpg"
+          data-description="Ergonomic sling with breathable back panel and secure pockets for travel essentials.">
+          <div class="product-card__img">
+            <img src="https://m.media-amazon.com/images/I/81c8rOlUzdL._AC_UY1000_.jpg" alt="Transit Sling Pack — ripstop nylon travel sling" />
+          </div>
+          <h4 class="product-card__name">Transit Sling Pack</h4>
+          <p class="product-card__meta-line">Brand: Transit • Material: Ripstop Nylon</p>
+          <p class="product-card__meta-line">Style: Travel • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 7,499</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="SLG002"
+              data-name="Transit Sling Pack"
+              data-price="7499"
+              data-brand="Transit"
+              data-type="Travel"
+              data-material="Ripstop Nylon"
+              data-gender="Unisex"
+              data-image="https://m.media-amazon.com/images/I/81c8rOlUzdL._AC_UY1000_.jpg"
+              data-description="Ergonomic sling with breathable back panel and secure pockets for travel essentials.">View Details</a>
+
+            <button class="btn btn--primary add-to-cart" type="button"
+              data-add-to-cart
+              data-product-id="SLG002"
+              data-product-name="Transit Sling Pack"
+              data-product-price="7499"
+              data-product-image="https://m.media-amazon.com/images/I/81c8rOlUzdL._AC_UY1000_.jpg">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="product-card sling-product" tabindex="0"
+          data-id="SLG003"
+          data-name="Nomad Side Pouch"
+          data-price="3299"
+          data-brand="Nomad"
+          data-type="Casual"
+          data-material="Canvas"
+          data-gender="Men"
+          data-image="https://cdn.outsideonline.com/wp-content/uploads/2024/10/sling_bag_s.jpg"
+          data-description="Lightweight side pouch for daily essentials with subtle, practical styling.">
+          <div class="product-card__img">
+            <img src="https://cdn.outsideonline.com/wp-content/uploads/2024/10/sling_bag_s.jpg" alt="Nomad Side Pouch — canvas side sling" />
+          </div>
+          <h4 class="product-card__name">Nomad Side Pouch</h4>
+          <p class="product-card__meta-line">Brand: Nomad • Material: Canvas</p>
+          <p class="product-card__meta-line">Style: Casual • Gender: Men</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 3,299</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="SLG003"
+              data-name="Nomad Side Pouch"
+              data-price="3299"
+              data-brand="Nomad"
+              data-type="Casual"
+              data-material="Canvas"
+              data-gender="Men"
+              data-image="https://cdn.outsideonline.com/wp-content/uploads/2024/10/sling_bag_s.jpg"
+              data-description="Lightweight side pouch for daily essentials with subtle, practical styling.">View Details</a>
+
+            <button class="btn btn--primary add-to-cart" type="button"
+              data-add-to-cart
+              data-product-id="SLG003"
+              data-product-name="Nomad Side Pouch"
+              data-product-price="3299"
+              data-product-image="https://cdn.outsideonline.com/wp-content/uploads/2024/10/sling_bag_s.jpg">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="product-card sling-product" tabindex="0"
+          data-id="SLG004"
+          data-name="Aero Fashion Sling"
+          data-price="8999"
+          data-brand="Aero"
+          data-type="Fashion"
+          data-material="Vegan Leather"
+          data-gender="Women"
+          data-image="https://beistravel.com/cdn/shop/files/BEIS124501-SportSling-Maple-Product-Side_2089_V2.jpg?v=1717553096&width=1445"
+          data-description="Fashion-forward sling with polished hardware and satin-lined interior for evenings out.">
+          <div class="product-card__img">
+            <img src="https://beistravel.com/cdn/shop/files/BEIS124501-SportSling-Maple-Product-Side_2089_V2.jpg?v=1717553096&width=1445" alt="Aero Fashion Sling — vegan leather sling bag" />
+          </div>
+          <h4 class="product-card__name">Aero Fashion Sling <span class="product-badge" aria-hidden="true">Featured</span></h4>
+          <p class="product-card__meta-line">Brand: Aero • Material: Vegan Leather</p>
+          <p class="product-card__meta-line">Style: Fashion • Gender: Women</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 8,999</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="SLG004"
+              data-name="Aero Fashion Sling"
+              data-price="8999"
+              data-brand="Aero"
+              data-type="Fashion"
+              data-material="Vegan Leather"
+              data-gender="Women"
+              data-image="https://beistravel.com/cdn/shop/files/BEIS124501-SportSling-Maple-Product-Side_2089_V2.jpg?v=1717553096&width=1445"
+              data-description="Fashion-forward sling with polished hardware and satin-lined interior for evenings out.">View Details</a>
+
+            <button class="btn btn--primary add-to-cart" type="button"
+              data-add-to-cart
+              data-product-id="SLG004"
+              data-product-name="Aero Fashion Sling"
+              data-product-price="8999"
+              data-product-image="https://beistravel.com/cdn/shop/files/BEIS124501-SportSling-Maple-Product-Side_2089_V2.jpg?v=1717553096&width=1445">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="product-card sling-product" tabindex="0"
+          data-id="SLG005"
+          data-name="Orbit Anti-Theft Sling"
+          data-price="10900"
+          data-brand="Orbit"
+          data-type="Travel"
+          data-material="Anti-cut Polyester"
+          data-gender="Unisex"
+          data-image="https://imageengine.victorinox.com/transform/31b22081-0e41-44c7-8a52-b71650a708b2/TGE_653385_S_PO?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A900%2Cheight%3A650&quality=100"
+          data-description="Secure anti-theft compartments and lockable zips for busy travel days.">
+          <div class="product-card__img">
+            <img src="https://imageengine.victorinox.com/transform/31b22081-0e41-44c7-8a52-b71650a708b2/TGE_653385_S_PO?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A900%2Cheight%3A650&quality=100" alt="Orbit Anti-Theft Sling — secure travel sling" />
+          </div>
+          <h4 class="product-card__name">Orbit Anti-Theft Sling <span class="product-badge" aria-hidden="true">New</span></h4>
+          <p class="product-card__meta-line">Brand: Orbit • Material: Anti-cut Polyester</p>
+          <p class="product-card__meta-line">Style: Travel • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 10,900</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="SLG005"
+              data-name="Orbit Anti-Theft Sling"
+              data-price="10900"
+              data-brand="Orbit"
+              data-type="Travel"
+              data-material="Anti-cut Polyester"
+              data-gender="Unisex"
+              data-image="https://imageengine.victorinox.com/transform/31b22081-0e41-44c7-8a52-b71650a708b2/TGE_653385_S_PO?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A900%2Cheight%3A650&quality=100"
+              data-description="Secure anti-theft compartments and lockable zips for busy travel days.">View Details</a>
+
+            <button class="btn btn--primary add-to-cart" type="button"
+              data-add-to-cart
+              data-product-id="SLG005"
+              data-product-name="Orbit Anti-Theft Sling"
+              data-product-price="10900"
+              data-product-image="https://imageengine.victorinox.com/transform/31b22081-0e41-44c7-8a52-b71650a708b2/TGE_653385_S_PO?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A900%2Cheight%3A650&quality=100">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="product-card sling-product" tabindex="0"
+          data-id="SLG006"
+          data-name="UrbanCycle Belt Sling"
+          data-price="2499"
+          data-brand="UrbanCycle"
+          data-type="Casual"
+          data-material="Neoprene"
+          data-gender="Unisex"
+          data-image="https://rukminim2.flixcart.com/image/480/640/xif0q/sling-bag/3/7/f/-original-imahfz23jgfrnfjf.jpeg?q=90"
+          data-description="Stretch neoprene sling designed for cycling and active commutes — breathable and lightweight.">
+          <div class="product-card__img">
+            <img src="https://rukminim2.flixcart.com/image/480/640/xif0q/sling-bag/3/7/f/-original-imahfz23jgfrnfjf.jpeg?q=90" alt="UrbanCycle Belt Sling — neoprene active sling" />
+          </div>
+          <h4 class="product-card__name">UrbanCycle Belt Sling</h4>
+          <p class="product-card__meta-line">Brand: UrbanCycle • Material: Neoprene</p>
+          <p class="product-card__meta-line">Style: Casual • Gender: Unisex</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 2,499</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="SLG006"
+              data-name="UrbanCycle Belt Sling"
+              data-price="2499"
+              data-brand="UrbanCycle"
+              data-type="Casual"
+              data-material="Neoprene"
+              data-gender="Unisex"
+              data-image="https://rukminim2.flixcart.com/image/480/640/xif0q/sling-bag/3/7/f/-original-imahfz23jgfrnfjf.jpeg?q=90"
+              data-description="Stretch neoprene sling designed for cycling and active commutes — breathable and lightweight.">View Details</a>
+
+            <button class="btn btn--primary add-to-cart" type="button"
+              data-add-to-cart
+              data-product-id="SLG006"
+              data-product-name="UrbanCycle Belt Sling"
+              data-product-price="2499"
+              data-product-image="https://rukminim2.flixcart.com/image/480/640/xif0q/sling-bag/3/7/f/-original-imahfz23jgfrnfjf.jpeg?q=90">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="product-card sling-product" tabindex="0"
+          data-id="SLG007"
+          data-name="Metro Executive Sling"
+          data-price="6799"
+          data-brand="MetroGear"
+          data-type="Office"
+          data-material="Saffiano Leather"
+          data-gender="Men"
+          data-image="https://hltactical.com/cdn/shop/articles/hiker-wearing-expo-sling-bag_97344281-ea5b-4f02-b759-f7eda87a3b37.jpg?v=1745620623"
+          data-description="Refined office sling for essentials and tablet, with clean lines and premium finish.">
+          <div class="product-card__img">
+            <img src="https://hltactical.com/cdn/shop/articles/hiker-wearing-expo-sling-bag_97344281-ea5b-4f02-b759-f7eda87a3b37.jpg?v=1745620623" alt="Metro Executive Sling — saffiano leather sling" />
+          </div>
+          <h4 class="product-card__name">Metro Executive Sling</h4>
+          <p class="product-card__meta-line">Brand: MetroGear • Material: Saffiano Leather</p>
+          <p class="product-card__meta-line">Style: Office • Gender: Men</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 6,799</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="SLG007"
+              data-name="Metro Executive Sling"
+              data-price="6799"
+              data-brand="MetroGear"
+              data-type="Office"
+              data-material="Saffiano Leather"
+              data-gender="Men"
+              data-image="https://hltactical.com/cdn/shop/articles/hiker-wearing-expo-sling-bag_97344281-ea5b-4f02-b759-f7eda87a3b37.jpg?v=1745620623"
+              data-description="Refined office sling for essentials and tablet, with clean lines and premium finish.">View Details</a>
+
+            <button class="btn btn--primary add-to-cart" type="button"
+              data-add-to-cart
+              data-product-id="SLG007"
+              data-product-name="Metro Executive Sling"
+              data-product-price="6799"
+              data-product-image="https://hltactical.com/cdn/shop/articles/hiker-wearing-expo-sling-bag_97344281-ea5b-4f02-b759-f7eda87a3b37.jpg?v=1745620623">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="product-card sling-product" tabindex="0"
+          data-id="SLG008"
+          data-name="Selene Compact Satchel"
+          data-price="5199"
+          data-brand="Selene"
+          data-type="Fashion"
+          data-material="Satin & Metal Accents"
+          data-gender="Women"
+          data-image="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1753980436-mhl-slingbags-topodesigns-0410-688b9df999a1b.jpg?crop=1xw:1xh;center,top&resize=980:*"
+          data-description="Elegant compact satchel with satin finish, perfect for evenings and events.">
+          <div class="product-card__img">
+            <img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1753980436-mhl-slingbags-topodesigns-0410-688b9df999a1b.jpg?crop=1xw:1xh;center,top&resize=980:*" alt="Selene Compact Satchel — satin evening sling" />
+          </div>
+          <h4 class="product-card__name">Selene Compact Satchel</h4>
+          <p class="product-card__meta-line">Brand: Selene • Material: Satin & Metal Accents</p>
+          <p class="product-card__meta-line">Style: Fashion • Gender: Women</p>
+          <div class="product-card__meta">
+            <span class="price">PKR 5,199</span>
+            <a class="btn btn--outline" href="#" role="button"
+              data-id="SLG008"
+              data-name="Selene Compact Satchel"
+              data-price="5199"
+              data-brand="Selene"
+              data-type="Fashion"
+              data-material="Satin & Metal Accents"
+              data-gender="Women"
+              data-image="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1753980436-mhl-slingbags-topodesigns-0410-688b9df999a1b.jpg?crop=1xw:1xh;center,top&resize=980:*"
+              data-description="Elegant compact satchel with satin finish, perfect for evenings and events.">View Details</a>
+
+            <button class="btn btn--primary add-to-cart" type="button"
+              data-add-to-cart
+              data-product-id="SLG008"
+              data-product-name="Selene Compact Satchel"
+              data-product-price="5199"
+              data-product-image="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1753980436-mhl-slingbags-topodesigns-0410-688b9df999a1b.jpg?crop=1xw:1xh;center,top&resize=980:*">Add to cart</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="sling-benefits" aria-label="Why choose sling bags">
+      <h3 class="section-title">Why Sling Bags</h3>
+      <div class="sling-benefits__grid">
+        <article class="benefit-card">
+          <div class="benefit-card__icon" aria-hidden="true">🪶</div>
+          <h4>Lightweight & Comfortable</h4>
+          <p>Designed for all-day comfort without bulk.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-card__icon" aria-hidden="true">⚡</div>
+          <h4>Easy Access Design</h4>
+          <p>Quick-access pockets keep essentials within reach.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-card__icon" aria-hidden="true">🎒</div>
+          <h4>Perfect for Daily Use & Travel</h4>
+          <p>Compact but capable — ideal for commuting and journeys.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-card__icon" aria-hidden="true">🔐</div>
+          <h4>Secure Compartments</h4>
+          <p>Lockable and hidden pockets protect valuables.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="sling-cta" aria-label="Call to action">
+      <h3>Carry Light. Move Smart.</h3>
+      <p>Discover brands and contact our team for tailored recommendations.</p>
+      <a class="btn btn--primary" href="brands.html">Browse Brands</a>
+      <a class="btn btn--outline" href="contact.html">Contact Us</a>
+    </section>
+
+  </main>
+
+  <!-- Reuse modal and site scripts; do NOT duplicate modal/cart logic -->
+  <script src="modal.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="sling-bags.js" defer></script>
+  <script src="add-to-cart.js" defer></script>
+</body>
+</html>
